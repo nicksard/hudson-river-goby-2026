@@ -22,7 +22,7 @@
 #     Figure 5  LD and sibship Nb against sample size              here (10)
 #
 #   Colors mean the same thing throughout: birth cohort runs light to dark from
-#   2021 to 2024 (Figures 2 and 3); sibship results are blue and linkage
+#   2021 to 2024 (Figure 3); sibship results are blue and linkage
 #   disequilibrium results orange (Figures 4 and 5). Blue and orange are also
 #   the river and canal in Figure 1 and the two ends of the FST scale.
 #
@@ -397,28 +397,32 @@ length_data <- collected %>%
   filter(!is.na(length_mm), !is.na(age), !is.na(collection_date)) %>%
   mutate(collection_date = as.Date(collection_date),
          day = as.Date(format(collection_date, "2000-%m-%d")),   # common year
-         cohort = factor(cohort, levels = names(cohort_colours)),
-         ### CHANGED: color is birth cohort, as in Figure 3; shape is age; open = ambiguous
+         ### CHANGED: color and shape are age; light fill = ambiguous. The panels are
+         ### years, so coloring by birth cohort would repeat year and age.
          symbol = factor(paste0("Age ", age, ifelse(age_ambiguous %in% TRUE, ", ambiguous", "")),
-                         levels = c("Age 0", "Age 1", "Age 0, ambiguous", "Age 1, ambiguous")))
-need(!anyNA(length_data$cohort), "Figure 2: a birth cohort outside 2021-2024; add it to cohort_colours.")
+                         levels = c("Age 0", "Age 0, ambiguous", "Age 1", "Age 1, ambiguous")),
+         ### NEW: ages drawn 2.5 days either side of the true date so neither hides the other
+         day = day + ifelse(age == "1", 2.5, -2.5)) %>%
+  arrange(symbol)
+need(!anyNA(length_data$symbol), "Figure 2: an age other than 0 or 1; add it to the symbols.")
 n_dropped <- nrow(collected) - nrow(length_data)
 if (n_dropped) msg("  Figure 2: ", n_dropped, " fish lack length, age or date and are not plotted")
 
-figure2 <- ggplot(length_data, aes(day, length_mm, colour = cohort, shape = symbol)) +
-  geom_point(size = 3, alpha = 0.85, stroke = 1) +
+age_fill <- c(`Age 0` = "#1F5F99", `Age 0, ambiguous` = "#B5D3EC",
+              `Age 1` = "#D55E00", `Age 1, ambiguous` = "#FBCDA4")
+age_line <- c("#123C63", "#1F5F99", "#8C3D00", "#D55E00")
+figure2 <- ggplot(length_data, aes(day, length_mm, fill = symbol, colour = symbol, shape = symbol)) +
+  geom_point(size = 3.2, stroke = 0.7) +
   facet_wrap(~ collection_year, nrow = 1) +
-  scale_colour_manual(values = cohort_colours, name = "Birth cohort") +
-  scale_shape_manual(values = c(`Age 0` = 16, `Age 1` = 17, `Age 0, ambiguous` = 1,
-                                `Age 1, ambiguous` = 2), name = NULL) +
+  scale_fill_manual(values = age_fill, name = NULL, drop = FALSE) +
+  scale_colour_manual(values = setNames(age_line, names(age_fill)), name = NULL, drop = FALSE) +
+  scale_shape_manual(values = setNames(c(21, 21, 24, 24), names(age_fill)), name = NULL, drop = FALSE) +
   scale_x_date(date_breaks = "2 months", date_labels = "%b", expand = expansion(mult = 0.08)) +
   scale_y_continuous(breaks = seq(25, 125, 25)) +
   labs(x = "Date of capture", y = "Total length (mm)") +
-  guides(colour = guide_legend(order = 1, override.aes = list(size = 4.5, shape = 15)),
-         shape = guide_legend(order = 2, override.aes = list(size = 4))) +
-  theme_figure + theme(legend.position = "bottom", legend.box = "vertical",
-                       legend.spacing.y = grid::unit(0, "pt"), panel.spacing = grid::unit(10, "pt"))
-ggsave(file.path(output_dir, "Figure2.png"), figure2, width = figure_width, height = 7, dpi = 300)
+  guides(fill = guide_legend(nrow = 1, override.aes = list(size = 5))) +
+  theme_figure + theme(legend.position = "bottom", panel.spacing = grid::unit(10, "pt"))
+ggsave(file.path(output_dir, "Figure2.png"), figure2, width = figure_width, height = 6.5, dpi = 300)
 msg(sprintf("  Figure 2: %d fish, %d-%d mm, %d age-ambiguous",
             nrow(length_data), min(length_data$length_mm), max(length_data$length_mm),
             sum(grepl("ambiguous", length_data$symbol))))
@@ -435,7 +439,7 @@ figure_list <- tibble(
              "11_figures.R (10 sample size)"),
   caption = c(   ### CHANGED: order and wording match the manuscript
     "Study area and number of round goby collected at each site in each year, 2021-2024 (371 fish). Circles are sites on the Hudson River and Erie Canal, listed from upstream to downstream; triangles are the mouths of the four small tributaries pooled in the bottom row, with the number of fish from each in parentheses. Poughkeepsie includes fish from Lloyd and Twaalfkill. The dashed line and the bar on the river mark the Federal Dam at Troy. Inset: New York State, with the Erie Canal in orange, the Hudson River in blue and the mapped area outlined.",
-    "Total length against date of capture for every fish collected, by year, colored by birth cohort. Circles are age 0 and triangles age 1, from otoliths; open symbols are fish whose length overlapped the other age class within 30 days (removed from the strict cohorts).",
+    "Total length against date of capture for every fish collected, by year, with age 0 in blue and age 1 in orange, estimated from otoliths; the two ages are offset slightly so that both show. Light symbols are fish whose length overlapped the other age class within 30 days (removed from the strict cohorts).",
     "(A) Pairwise FST between birth cohorts; * marks pairs significant by permutation after Bonferroni correction. (B) Principal components analysis of all analyzed fish, colored by birth cohort, with 95% ellipses.",
     "Sibship results against the number of loci: (A) sibship Nb, (B) number of parents (Chao1), (C) full-sibling pairs and (D) half-sibling pairs. Points are replicate runs; lines join the means.",
     "Linkage disequilibrium (LD) and sibship results for Nb against the number of fish sampled from the 2023 cohort. Orange points are LD estimates from five random draws at each sample size and lines join their medians. COLONY found no related pair in any draw, so sibship Nb has no finite estimate; blue points are the one-sided 95% lower bound given no related pairs (Appendix S1), and arrows show that Nb lies above it."),
