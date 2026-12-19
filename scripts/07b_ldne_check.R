@@ -5,7 +5,7 @@
 # Independent check on NeEstimator's LD Ne: which of its numbers is right?
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 #
 # Why this exists:

@@ -2,10 +2,10 @@
 # 08b_ldne_direct.R
 #
 # Hudson River round goby (Neogobius melanostomus) -- RADseq
-# Table 3: linkage-disequilibrium Nb, excluding locus pairs on the same contig
+# Table 2: linkage-disequilibrium Nb, excluding locus pairs on the same contig
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 # Updated:  2026-11-11 (sample-size correction of r^2; fish-group jackknife CIs)
 #

@@ -5,7 +5,7 @@
 # How LD Nb and sibship Nb respond to sample size (2023 cohort)
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-11
 # Updated:  2026-12-19 (Figure 5 now drawn by 11_figures.R)
 #
@@ -25,7 +25,7 @@
 #     * The 5 runs at n = 166 have identical fish, so their spread is COLONY's
 #       run-to-run (seed) variation; the LD values there are identical.
 #
-#   LD uses all 10,943 loci (the Table 3 estimator: scripts/lib/ldne_direct.R,
+#   LD uses all 10,943 loci (the Table 2 estimator: scripts/lib/ldne_direct.R,
 #   (S/(S-1))^2 r^2 correction), point estimates only, all pairs (raw and
 #   with the Waples et al. 2016 linkage correction) and different-contig
 #   pairs. COLONY uses 06b's fixed 8,000-locus subset. COLONY runs that have

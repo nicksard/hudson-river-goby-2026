@@ -2,11 +2,11 @@
 # 08_ldne_table.R
 #
 # Hudson River round goby (Neogobius melanostomus) -- RADseq
-# Parse NeEstimator LD output into Table 3, with the Waples et al. (2016)
+# Parse NeEstimator LD output into Table 2, with the Waples et al. (2016)
 # finite-chromosome correction applied to the point estimate AND both CI limits
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 #
 # Description:
@@ -28,7 +28,7 @@
 #   whether the printed CI contains the printed point estimate. In the
 #   September 2023-cohort output the CI (60.7-60.8) did NOT contain the point
 #   estimate (214.7), and the CI matched this formula while the point estimate
-#   did not. Do not lock Table 3 while either flag is FALSE.
+#   did not. Do not lock Table 2 while either flag is FALSE.
 #
 # Inputs:   results/07_ldne/ldne_manifest.csv, results/07_ldne/neestimator/*_Ne.txt
 # Outputs:  results/08_ldne_table/table3_ldne.csv
@@ -129,7 +129,7 @@ table3 <- bind_rows(rows) %>%
 
 write_csv(table3, file.path(output_dir, "table3_ldne.csv"))
 
-msg("\n  Table 3 (Pcrit = ", settings$pcrit, "; jackknife CIs; adj = / ", round(chr_divisor, 4), "):")
+msg("\n  Table 2 (Pcrit = ", settings$pcrit, "; jackknife CIs; adj = / ", round(chr_divisor, 4), "):")
 msg_table(as.data.frame(table3 %>%
   transmute(group, n, Nb = round(Nb, 1),
             CI = sprintf("%.1f-%.1f", Nb_L95_jack, Nb_U95_jack),
@@ -145,7 +145,7 @@ msg_table(as.data.frame(table3 %>%
 
 if (!all(table3$point_reproduces & table3$ci_contains_point)) {
   msg("\n  !! NeEstimator's point estimate and CI disagree for at least one group.")
-  msg("  !! Do not lock Table 3 until this is resolved.")
+  msg("  !! Do not lock Table 2 until this is resolved.")
 }
 
 msg("\n  wrote ", file.path(output_dir, "table3_ldne.csv"))

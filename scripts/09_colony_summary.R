@@ -7,7 +7,7 @@
 # figures (settings sweep; spatial pedigree of the primary run)
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 #
 # Description:

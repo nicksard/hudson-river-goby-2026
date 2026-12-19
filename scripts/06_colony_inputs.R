@@ -5,7 +5,7 @@
 # Write COLONY sibship input files from the phase 1 panel
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 #
 # Description:

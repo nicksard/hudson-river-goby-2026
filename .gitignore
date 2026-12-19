@@ -54,3 +54,6 @@ data/*.vcf
 data/raw/
 data/Past files/
 results/
+
+# renv working files (renv.lock is committed)
+renv/

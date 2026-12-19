@@ -5,7 +5,7 @@
 # Phase 1 driver: raw VCF -> filtered panel -> sample table -> population genetics
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-09-08
 # Updated:  2026-09-10
 #

@@ -8,6 +8,9 @@
 # =============================================================================
 # cluster/colony_array.sh
 #
+# SUPERSEDED by 03_run_colony_local.sh, which keeps each run's output in its own
+# folder (what 09 and 10 read) and flags incomplete runs. Kept for the record.
+#
 # Runs one COLONY .dat per array task. Adapted from
 # nysdec_round_goby/cohort_rgsibship/02_run_colony_array.sh: same sandbox
 # pattern, but the run ID is the .dat name minus ".dat", so it works for any

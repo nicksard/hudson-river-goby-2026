@@ -5,7 +5,7 @@
 # KING-robust kinship: a Mendelian, allele-frequency-free check on COLONY
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-11
 #
 # Why this exists:

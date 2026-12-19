@@ -5,7 +5,7 @@
 # Shared configuration: paths, filtering thresholds, grouping definitions
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-09-08
 # Updated:  2026-09-10
 #
@@ -265,9 +265,9 @@ colony_settings <- list(
 )
 
 
-### NEW -- LDNe inputs (07_ldne_inputs.R) and Table 3 corrections (08)
+### NEW -- LDNe inputs (07_ldne_inputs.R) and Table 2 corrections (08)
 ldne_settings <- list(
-  pcrit  = 0.05,       # the critical value reported in Table 3
+  pcrit  = 0.05,       # the critical value reported in Table 2
   mating = 0,          # 0 = random mating, 1 = monogamy
 
   # Groups written as one .gen each. "all" = the whole analysis set; "cohort" =
@@ -344,7 +344,7 @@ site_rkm <- c(
 # North-to-south order used for factor levels in tables and figures
 region_downstream_order <- names(sort(site_rkm, decreasing = TRUE))
 
-### NEW -- Rich Pendleton's site groupings, as in manuscript Table 1 and Figure 1.
+### NEW -- Rich Pendleton's site groupings, as in manuscript Figure 1.
 # Lloyd (opposite bank) and Twaalfkill go with Poughkeepsie; the four small
 # tributaries are lumped. `region` itself stays fine-grained, so reaches, river
 # km and the COLONY pair distances in 09 do not change.
@@ -364,7 +364,7 @@ group_sites <- function(region) {
 # downstream script without touching their code.
 location_schemes <- list(
 
-  ### CHANGED: sites grouped as in Table 1 (site_group_map above). Note that
+  ### CHANGED: sites grouped as in Figure 1 (site_group_map above). Note that
   # "Tributaries" pools four creeks spread over 110 river km; most of its
   # analysed fish are from Poesten Kill.
   site = function(sample_info) group_sites(sample_info$region),

@@ -5,7 +5,7 @@
 # Bayesian estimate of the number of parents (Np) from the primary COLONY run
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-12-19
 #
 # Description:

@@ -5,7 +5,7 @@
 # Genetic diversity and structure by birth cohort and by river location
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-09-08
 # Updated:  2026-09-10
 #

@@ -5,12 +5,12 @@
 # Cross-check of 08b against an independent R implementation: strataG::ldNe
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-11
 # Updated:  2026-11-11 (08b now applies the (S/(S-1))^2 correction; reframed)
 #
 # Description:
-#   The Table 3 LD estimates come from our own code (08b, scripts/lib/
+#   The Table 2 LD estimates come from our own code (08b, scripts/lib/
 #   ldne_direct.R). NeEstimator 2.1 is the usual tool, but it is a
 #   closed-source Windows/Java program that is hard to obtain and whose large
 #   runs on our Windows PC produced corrupted output. This script records how

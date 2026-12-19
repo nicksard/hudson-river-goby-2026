@@ -2,10 +2,10 @@
 # 07_ldne_inputs.R
 #
 # Hudson River round goby (Neogobius melanostomus) -- RADseq
-# GENEPOP inputs and a NeEstimator batch for LDNe (Table 3)
+# GENEPOP inputs and a NeEstimator batch for LDNe (Table 2)
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10
 #
 # Description:
@@ -16,7 +16,7 @@
 #     so QC exclusions come from 00_config.R, not a second hard-coded list.
 #   * Groups: ldne_settings$groupings. Every cohort is written regardless of N;
 #     cohorts under cohort_settings$min_n_estimator are flagged in the manifest
-#     rather than dropped, so Table 3 can show them with a caveat.
+#     rather than dropped, so Table 2 can show them with a caveat.
 #   * Genotype coding, same as v2:  0/0 -> 001001, 0/1 -> 001002,
 #     1/1 -> 002002, ./. -> 000000
 #   * NeEstimator: one info file per .gen (LD method only, Pcrit and mating

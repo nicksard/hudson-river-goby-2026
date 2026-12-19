@@ -5,7 +5,7 @@
 # Manuscript Figures 1-5, numbered as the text cites them, in one folder
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-18
 # Updated:  2026-12-19 (renumbered; Figure 1 is now a map; one set of colors
 #           and text sizes for all five figures; Figures 4 and 5 drawn here)
@@ -298,7 +298,8 @@ panel_pca <- ggplot(pca_scores, aes(Axis1, Axis2, colour = group)) +
   labs(x = sprintf("PC1 (%.1f%%)", pca_variance[1]),
        y = sprintf("PC2 (%.1f%%)", pca_variance[2]), tag = "B") +
   guides(colour = guide_legend(override.aes = list(size = 4.5, alpha = 1))) +
-  theme_figure + theme(legend.position = "bottom")
+  theme_figure + theme(legend.position = "bottom",
+                       plot.margin = margin(6, 16, 6, 6))   # room for the last axis label
 
 figure3 <- gridExtra::arrangeGrob(panel_fst, panel_pca, ncol = 2, widths = c(1, 1.15))
 ggsave(file.path(output_dir, "Figure3.png"), figure3, width = figure_width, height = 6.8, dpi = 300)

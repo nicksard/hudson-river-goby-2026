@@ -5,7 +5,7 @@
 # COLONY inputs for the sample-size sensitivity analysis (2023 cohort)
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-11
 # Updated:  2026-11-11
 #
@@ -43,11 +43,10 @@
 #           fish_subsets.csv, locus_subset.csv, job_list.txt
 #
 # Cluster:  upload the .dat files to PROJ_DIR/colony_dat_files/ and
-#           job_list.txt to PROJ_DIR/ in a NEW folder (e.g.
-#           rg_sampling_sensitivity/), then from that folder:
-#             mkdir -p logs
-#             sbatch --array=1-$(wc -l < job_list.txt) colony_array.sh
-#           (cluster/colony_array.sh unchanged). Download
+#           job_list.txt to PROJ_DIR/sbatch_job_list.txt in a NEW folder
+#           (e.g. rg_sampling_sensitivity/), then from that folder:
+#             sbatch --array=1-$(wc -l < sbatch_job_list.txt) 03_run_colony_local.sh
+#           (cluster/03_run_colony_local.sh unchanged). Download
 #           colony_final_outputs/ into results/06b_colony_sampling/outputs/.
 #
 # References:

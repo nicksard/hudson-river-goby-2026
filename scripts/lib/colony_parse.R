@@ -5,7 +5,7 @@
 # Readers for COLONY output and the sibship/Np arithmetic built on them
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-11-10 (in 09_colony_summary.R)
 # Updated:  2026-11-11 (moved here so 09 and 10 share one copy)
 #

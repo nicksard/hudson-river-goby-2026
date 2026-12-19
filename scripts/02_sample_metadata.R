@@ -5,7 +5,7 @@
 # Biological data workbook -> one authoritative sample table
 #
 # Author:   Nick Sard
-# Coauthor: Claude (Anthropic), coding assistant
+# Code assistance: Claude (Anthropic)
 # Created:  2026-09-08
 # Updated:  2026-09-10
 #
