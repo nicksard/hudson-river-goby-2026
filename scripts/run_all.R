@@ -102,7 +102,7 @@ steps <- list(
                   p("scripts/lib/ldne_direct.R"), p("scripts/lib/colony_parse.R")),
        optional = c(p("results/06b_colony_sampling/outputs")),
        outputs = c(p("results/10_sampling_sensitivity/sampling_summary.csv"))),
-  ### CHANGED: Figures 4 and 5 are the ones copied from 09 and 10,
+  ### CHANGED: Figures 4 and 5 are drawn from the tables of 09 and 10,
   # so they are optional: the step reruns when either appears or changes.
   list(id = "11", script = "11_figures.R",
        inputs = c(paths$sample_meta,
@@ -110,8 +110,8 @@ steps <- list(
                   p("results/03_popgen/cohort/pairwise_fst.csv"),
                   p("results/03_popgen/cohort/pca_scores.csv"),
                   p("results/03_popgen/pca_variance.csv")),
-       optional = c(p("results/09_colony/Figure4_locus_sweep.png"),
-                    p("results/10_sampling_sensitivity/Figure5_sampling_sensitivity.png")),
+       optional = c(p("results/09_colony/colony_run_metrics.csv"),
+                    p("results/10_sampling_sensitivity/sampling_by_run.csv")),
        outputs = c(p("results/figures/Figure1.png"), p("results/figures/Figure2.png"),
                    p("results/figures/Figure3.png"), p("results/figures/figure_list.csv")))
 )

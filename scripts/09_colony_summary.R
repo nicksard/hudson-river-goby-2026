@@ -42,7 +42,7 @@
 #           results/09_colony/locus_sweep_summary.csv
 #           results/09_colony/settings_sweep.csv
 #           results/09_colony/primary_sibling_pairs.csv
-#           results/09_colony/Figure4_locus_sweep.png   ### CHANGED: was Figure 3
+#           (manuscript Figure 4 is drawn from the first of these by 11_figures.R)
 #           results/09_colony/FigureS_settings_sweep.png
 #           results/09_colony/FigureS_spatial_pedigree.png
 #             (was Figure4_spatial_pedigree.png; the manuscript's Figure 5
@@ -156,25 +156,7 @@ settings_runs <- run_metrics %>% filter(part == "settings_sweep" |
                                                            max(run_plan$num_loci)) & replicate == 1))
 write_csv(settings_runs, file.path(output_dir, "settings_sweep.csv"))
 
-panel <- function(y, label, tag) {
-  ggplot(locus_runs, aes(num_loci, .data[[y]])) +
-    geom_point(size = 2, alpha = 0.7, colour = "#377EB8") +
-    stat_summary(fun = mean, geom = "line", colour = "black", linewidth = 0.8) +
-    scale_x_log10(breaks = sort(unique(locus_runs$num_loci))) +
-    labs(x = "Number of loci (log10)", y = label, tag = tag) +
-    theme_bw() +
-    theme(plot.tag = element_text(face = "bold", size = 16),
-          axis.title = element_text(face = "bold", size = 12),
-          axis.text = element_text(size = 11, colour = "black"),
-          axis.text.x = element_text(angle = 45, hjust = 1, size = 9))
-}
-figure3 <- gridExtra::arrangeGrob(
-  panel("Nb", "Sibship Nb (random mating)", "A"),
-  panel("Np_Chao1", "Np (Chao1)", "B"),   ### CHANGED 2026-11-18: the text reports Chao1
-  panel("n_fs", "Full-sib dyads", "C"),
-  panel("n_hs", "Half-sib dyads", "D"),
-  ncol = 2)
-ggsave(file.path(output_dir, "Figure4_locus_sweep.png"), figure3, width = 11, height = 9, dpi = 300)   ### CHANGED: renumbered
+### CHANGED: manuscript Figure 4 is drawn by 11_figures.R from colony_run_metrics.csv
 
 if (nrow(settings_runs)) {
   figure_settings <- ggplot(settings_runs,

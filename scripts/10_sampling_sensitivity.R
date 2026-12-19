@@ -7,7 +7,7 @@
 # Author:   Nick Sard
 # Coauthor: Claude (Anthropic), coding assistant
 # Created:  2026-11-11
-# Updated:  2026-12-19 (figure renamed to Figure 5)
+# Updated:  2026-12-19 (Figure 5 now drawn by 11_figures.R)
 #
 # Description:
 #   For the full 2023 cohort, LD Nb is about 500-1,000 and sibship Nb about
@@ -35,16 +35,15 @@
 #   1. Read 06b's run plan and fish lists, and the 2023 cohort Genepop file.
 #   2. LD Nb for every subset (cached in ld_by_subset.csv).
 #   3. Parse every finished COLONY run: sibling pairs, Nb, Np (Chao1, iChao1).
-#   4. Summarise by sample size; write the table and the figure.
+#   4. Summarise by sample size; write the tables.
 #
 # Inputs:   results/06b_colony_sampling/run_plan.csv, fish_subsets.csv (06b)
 #           results/07_ldne/genepop/Cohort_2023.gen (07)
 #           results/06b_colony_sampling/outputs/<run>/ (cluster, optional)
 # Outputs:  results/10_sampling_sensitivity/ld_by_subset.csv (cache; redone
 #           automatically if lib/ldne_direct.R changes),
-#           sampling_by_run.csv, sampling_summary.csv,
-#           Figure5_sampling_sensitivity.png (manuscript Figure 5; was
-#           Figure_S_sampling_sensitivity.png)
+#           sampling_by_run.csv (11_figures.R draws manuscript Figure 5 from it),
+#           sampling_summary.csv
 #
 # References:
 #   Waples RS, Do C (2008) LDNE: a program for estimating effective
@@ -59,8 +58,8 @@
 # =============================================================================
 
 source("scripts/00_config.R")
-need_pkgs(c("dplyr", "readr", "tidyr", "ggplot2"))
-suppressPackageStartupMessages({ library(dplyr); library(readr); library(tidyr); library(ggplot2) })
+need_pkgs(c("dplyr", "readr", "tidyr"))
+suppressPackageStartupMessages({ library(dplyr); library(readr); library(tidyr) })
 
 log_start("10_sampling_sensitivity")
 
@@ -146,7 +145,7 @@ by_run <- run_plan %>%
   arrange(n_fish, replicate)
 write_csv(by_run, file.path(output_dir, "sampling_by_run.csv"))
 
-# ---- 4. Summary and figure --------------------------------------------------
+# ---- 4. Summary -------------------------------------------------------------
 # Medians and ranges use finite runs only; n_infinite counts unbounded runs.
 long <- by_run %>%
   select(n_fish, replicate, LD_Nb_all, LD_Nb_all_waples, LD_Nb_diff,
@@ -172,31 +171,7 @@ msg("\n  by sample size (median, range over finite runs; n_infinite = unbounded 
 msg_table(as.data.frame(summary_table %>% mutate(across(c(median, min, max), ~ round(.x)))),
           row.names = FALSE)
 
-labels <- c(LD_Nb_all = "LD, all pairs", LD_Nb_all_waples = "LD, all pairs (Waples 2016)",
-            LD_Nb_diff = "LD, different contigs", COLONY_Nb = "Sibship (COLONY)")
-plot_data <- long %>%
-  filter(estimate %in% names(labels), !is.na(value)) %>%
-  mutate(unbounded = !is.finite(value) | value < 0,
-         estimate  = factor(labels[estimate], levels = labels))
-ceiling_value <- 10^ceiling(log10(max(plot_data$value[!plot_data$unbounded], 1e4)))
-plot_data$shown <- ifelse(plot_data$unbounded, ceiling_value, plot_data$value)
-# Small horizontal offsets so the four estimates do not sit on top of each other
-plot_data$x_shown <- plot_data$n_fish + c(-4.5, -1.5, 1.5, 4.5)[as.integer(plot_data$estimate)]
-medians <- plot_data %>% filter(!unbounded) %>%
-  group_by(estimate, x_shown) %>% summarise(value = median(value), .groups = "drop")
-
-figure <- ggplot(plot_data, aes(x_shown, shown, colour = estimate)) +
-  geom_line(data = medians, aes(y = value)) +
-  geom_point(aes(shape = unbounded), size = 2, alpha = 0.8) +
-  scale_y_log10() +
-  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 2),
-                     labels = c(`FALSE` = "finite", `TRUE` = "unbounded (plotted at top)")) +
-  labs(x = "Fish sampled from the 2023 cohort", y = "Nb (log scale; lines = medians)",
-       colour = NULL, shape = NULL) +
-  theme_bw(base_size = 11) + theme(legend.position = "bottom", legend.box = "vertical")
-ggsave(file.path(output_dir, "Figure5_sampling_sensitivity.png"), figure,   ### CHANGED: renumbered
-       width = 7, height = 5, dpi = 300)
-
+### CHANGED: manuscript Figure 5 is drawn by 11_figures.R from sampling_by_run.csv
 msg("\n  wrote ", output_dir)
 msg("\n=== 10_sampling_sensitivity.R complete ===")
 log_end()
