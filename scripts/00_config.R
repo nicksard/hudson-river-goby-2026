@@ -310,7 +310,7 @@ ldne_settings <- list(
 region_patterns <- c(
   # above the Federal Dam at Troy
   "Lock[ _]?C1"  = "Lock_C1",
-  "Mohawk"       = "Mohawk_River",
+  "Mohawk"       = "Erie_Canal",     ### CHANGED: the sampled Mohawk reach is the Erie Canal (Methods)
 
   # the invasion front itself
   "Poesten"      = "Poesten_Kill",   # tributary entering at Troy
@@ -335,7 +335,7 @@ region_patterns <- c(
 # 231) and Coxsackie above Hannacroix. Poesten Kill is not in the sheet; it
 # enters the Hudson at Troy, so 245 is an assumption -- Nick to confirm.
 site_rkm <- c(
-  Lock_C1 = 253, Mohawk_River = 250, Troy = 246, Poesten_Kill = 245,
+  Lock_C1 = 253, Erie_Canal = 250, Troy = 246, Poesten_Kill = 245,   ### CHANGED: label
   Albany = 233, Mill_Creek = 231, Hannacroix = 214, Coxsackie = 199,
   Catskill = 182, Black_Creek = 135, Lloyd = 121, Poughkeepsie = 121,
   Twaalfkill = 120, Roseton = 100
@@ -344,15 +344,30 @@ site_rkm <- c(
 # North-to-south order used for factor levels in tables and figures
 region_downstream_order <- names(sort(site_rkm, decreasing = TRUE))
 
+### NEW -- Rich Pendleton's site groupings, as in manuscript Table 1 and Figure 1.
+# Lloyd (opposite bank) and Twaalfkill go with Poughkeepsie; the four small
+# tributaries are lumped. `region` itself stays fine-grained, so reaches, river
+# km and the COLONY pair distances in 09 do not change.
+site_group_map <- c(
+  Lloyd = "Poughkeepsie", Twaalfkill = "Poughkeepsie",
+  Poesten_Kill = "Tributaries", Mill_Creek = "Tributaries",
+  Hannacroix = "Tributaries", Black_Creek = "Tributaries"
+)
+group_sites <- function(region) {
+  region <- as.character(region)
+  ifelse(region %in% names(site_group_map), unname(site_group_map[region]), region)
+}
+
 # Named ways of turning region into a grouping variable. Each is a function of
 # the metadata table returning one label per row; NA means "leave this fish out
 # of this particular scheme". Adding an entry here makes it available to every
 # downstream script without touching their code.
 location_schemes <- list(
 
-  # Every site kept separate. Most are far too small for Fst, but this is the
-  # view that shows where the sampling effort actually went.
-  site = function(sample_info) sample_info$region,
+  ### CHANGED: sites grouped as in Table 1 (site_group_map above). Note that
+  # "Tributaries" pools four creeks spread over 110 river km; most of its
+  # analysed fish are from Poesten Kill.
+  site = function(sample_info) group_sites(sample_info$region),
 
   # Three reaches relative to the Federal Dam at Troy, which is the barrier the
   # invasion front is pressing against. This is the scheme that uses all the
@@ -360,7 +375,7 @@ location_schemes <- list(
   # uninformative.
   reach = function(sample_info) {
     dplyr::case_when(
-      sample_info$region %in% c("Lock_C1", "Mohawk_River")            ~ "Above_dam",
+      sample_info$region %in% c("Lock_C1", "Erie_Canal")              ~ "Above_dam",   ### CHANGED: label
       sample_info$region %in% c("Poesten_Kill", "Troy", "Albany")     ~ "Front",
       is.na(sample_info$region)                                       ~ NA_character_,
       TRUE                                                            ~ "Downstream"

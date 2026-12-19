@@ -515,7 +515,13 @@ analyse_grouping <- function(grouping_spec) {
                     rownames_to_column("group1") %>%
                     pivot_longer(-group1, names_to = "group2", values_to = "Fst_null95"),
                   by = c("group1", "group2"))
-      fst_pairs <- fst_pairs %>% left_join(p_long, by = c("group1", "group2"))
+      fst_pairs <- fst_pairs %>% left_join(p_long, by = c("group1", "group2")) %>%
+        ### NEW: Bonferroni within this grouping's set of pairs, as the Methods say
+        mutate(alpha_bonferroni = 0.05 / n(),
+               significant_bonferroni = p_perm < alpha_bonferroni)
+      msg(sprintf("  Bonferroni: %d pairs, alpha = %.5f, significant: %d",
+                  nrow(fst_pairs), fst_pairs$alpha_bonferroni[1],
+                  sum(fst_pairs$significant_bonferroni)))
 
       msg("  permutation p-values (one-sided; p > 0.05 means indistinguishable):")
       msg_table(as.data.frame(fst_pairs %>%
