@@ -22,11 +22,12 @@
 #
 #   Figure 1 is drawn in kilometres from a local origin, so it needs no
 #   mapping packages. The base layer (data/map/basemap.csv) is Natural Earth
-#   1:10m rivers and the New York State outline (public domain); two short
+#   1:10m rivers, states and provinces (public domain); two short
 #   gaps in the inset (canal near Syracuse, Hudson below 41.3 N) are joined
 #   with generalized lines. Site points
 #   and their sources are in data/map/site_coordinates.csv; they mark sites at
-#   the scale of the figure and are not exact capture positions.
+#   the scale of the figure and are moved onto the generalized river line, so
+#   they are not exact capture positions.
 #
 #   Figures 1 and 2 use every fish collected (371), not only the 321 analysed.
 #   The negative-control well renamed in 00_config.R (2024999) is not a fish.
@@ -109,6 +110,31 @@ to_km <- function(d) d %>% mutate(x = (lon + 73.75) * 111.32 * cos(42.15 * pi / 
                                   y = (lat - 42.15) * 111.1)
 map_sites <- to_km(map_sites)
 rivers    <- to_km(basemap %>% filter(layer == "river"))
+hudson <- rivers %>% filter(name == "Hudson", y > -72, y < 84)
+mohawk <- rivers %>% filter(name == "Mohawk", x > -24)
+
+### NEW: the 1:10m river line is generalized, so true positions fall up to
+### 1.7 km to either side of it. Move each point to the nearest spot on the line.
+snap_to_line <- function(px, py, path) {
+  n <- nrow(path); dx <- diff(path$x); dy <- diff(path$y)
+  t <- pmin(1, pmax(0, ((px - path$x[-n]) * dx + (py - path$y[-n]) * dy) / pmax(dx^2 + dy^2, 1e-9)))
+  sx <- path$x[-n] + t * dx; sy <- path$y[-n] + t * dy
+  best <- which.min((sx - px)^2 + (sy - py)^2)
+  c(sx[best], sy[best])
+}
+for (i in seq_len(nrow(map_sites))) {
+  on_canal <- map_sites$site[i] == "Erie_Canal"
+  point <- snap_to_line(map_sites$x[i], map_sites$y[i],
+                        if (on_canal) mohawk %>% filter(x < max(x) - 2) else hudson)
+  map_sites$x[i] <- point[1]; map_sites$y[i] <- point[2]
+}
+# Poesten Kill and Mill Creek enter next to Troy and Albany, so their triangles
+# sit just off the line on the east bank, where they enter
+creek_offset <- c(Poesten_Kill = 2.4, Mill_Creek = 2.4, Hannacroix = 0, Black_Creek = 0)   # km east
+creeks <- map_sites %>% filter(map_type == "tributary") %>%
+  left_join(collected %>% count(region, name = "n"), by = c("site" = "region")) %>%
+  mutate(x = x + creek_offset[site], label_x = x + 2.6,
+         label = sprintf("%s (%d)", label, n))
 
 site_counts <- collected %>%
   filter(!is.na(region)) %>%
@@ -134,32 +160,39 @@ totals  <- bubbles %>% group_by(site, row_y) %>% summarise(n = sum(n), .groups =
 leaders <- mainstem %>% left_join(row_table %>% select(site, row_y), by = "site")
 dam_y      <- mean(row_table$row_y[row_table$site %in% c("Erie_Canal", "Troy")])
 dam_on_map <- to_km(tibble(lat = 42.7515, lon = -73.6870))   # Federal Dam at Troy
+dam_snap   <- snap_to_line(dam_on_map$x, dam_on_map$y, hudson)
+dam_on_map$x <- dam_snap[1]; dam_on_map$y <- dam_snap[2]
+dam_colour <- "#B2182B"
 
-hudson <- rivers %>% filter(name == "Hudson", y > -72, y < 84)
-mohawk <- rivers %>% filter(name == "Mohawk", x > -24)
 
 # New York State inset, its own small plot
 state <- basemap %>% filter(layer == "state")
-inset_lines <- basemap %>% filter(layer %in% c("river", "canal"), lat > 40.9, lon > -79.8)
-inset <- ggplot() +
-  geom_polygon(data = state, aes(lon, lat, group = piece), fill = "grey93", colour = "grey35", linewidth = 0.3) +
+inset_lines <- basemap %>% filter(layer %in% c("river", "canal"), lat > 40.5, lon > -79.8)
+inset <- ggplot() +   ### CHANGED: neighboring states, Canada and the lakes
+  geom_polygon(data = basemap %>% filter(layer == "us_state"), aes(lon, lat, group = piece),
+               fill = "grey95", colour = "grey80", linewidth = 0.2) +
+  geom_polygon(data = basemap %>% filter(layer == "canada"), aes(lon, lat, group = piece),
+               fill = "grey87", colour = "grey70", linewidth = 0.2) +
+  geom_polygon(data = state, aes(lon, lat, group = piece), fill = "grey68", colour = "grey25", linewidth = 0.35) +
   geom_path(data = inset_lines %>% filter(name == "Hudson"), aes(lon, lat, group = piece),
-            colour = "#4A90C2", linewidth = 0.5) +
+            colour = "#1F5F99", linewidth = 0.6) +
   geom_path(data = inset_lines %>% filter(name != "Hudson"), aes(lon, lat, group = piece),
-            colour = "#D55E00", linewidth = 0.5) +
+            colour = "#D55E00", linewidth = 0.6) +
   annotate("rect", xmin = -74.25, xmax = -73.35, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
-  annotate("text", x = -77.1, y = 42.8, label = "Erie Canal", size = 2.4, colour = "#B34F00") +
-  annotate("text", x = -76.3, y = 42.3, label = "New York", size = 2.7, colour = "grey30") +
-  coord_quickmap(xlim = c(-79.9, -71.8), ylim = c(40.45, 45.1), expand = FALSE) +
+  annotate("text", x = -76.35, y = 42.4, label = "New York", size = 3.2, fontface = "bold") +
+  annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 2.7, colour = "grey25") +
+  annotate("text", x = -77.75, y = 43.62, label = "Lake Ontario", size = 2.1, colour = "#1F5F99", fontface = "italic") +
+  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 2.7, colour = "grey45") +
+  coord_quickmap(xlim = c(-79.95, -71.75), ylim = c(40.4, 45.4), expand = FALSE) +
   theme_void() +
-  theme(panel.border = element_rect(fill = NA, colour = "grey40", linewidth = 0.4),
-        panel.background = element_rect(fill = "white", colour = NA))
+  theme(panel.border = element_rect(fill = NA, colour = "grey30", linewidth = 0.4),
+        panel.background = element_rect(fill = "#DCEAF5", colour = NA))
 
 figure1 <- ggplot() +
   # bubble panel
   geom_segment(data = row_table, aes(x = -87, xend = total_x + 4, y = row_y, yend = row_y), colour = "grey90") +
-  annotate("segment", x = -118, xend = total_x + 4, y = dam_y, yend = dam_y, linetype = "dashed", colour = "grey35") +
-  annotate("text", x = -118, y = dam_y + 1.6, label = "Federal Dam", hjust = 0, size = 2.6, colour = "grey25") +
+  annotate("segment", x = -118, xend = total_x + 4, y = dam_y, yend = dam_y, linetype = "dashed", colour = dam_colour) +
+  annotate("text", x = -118, y = dam_y + 1.6, label = "Federal Dam", hjust = 0, size = 2.6, colour = dam_colour) +
   geom_point(data = bubbles, aes(x, row_y, size = n), shape = 21, fill = "#56B4E9", colour = "black") +
   geom_text(data = bubbles %>% filter(n >= 20), aes(x, row_y, label = n), size = 2.6) +
   geom_text(data = bubbles %>% filter(n < 20), aes(x + 1.2 + 0.36 * sqrt(n), row_y + 1.6, label = n), hjust = 0, size = 2.6) +
@@ -171,11 +204,13 @@ figure1 <- ggplot() +
   geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
   geom_path(data = mohawk, aes(x, y, group = piece), colour = "#D55E00", linewidth = 1.1, lineend = "round") +
   geom_segment(data = leaders, aes(x = total_x + 4, xend = x, y = row_y, yend = y), colour = "grey45", linewidth = 0.3) +
-  annotate("segment", x = dam_on_map$x - 3.2, xend = dam_on_map$x + 3.2, y = dam_on_map$y, yend = dam_on_map$y, linewidth = 1.1) +
-  annotate("text", x = dam_on_map$x + 4.5, y = dam_on_map$y + 0.6, label = "Federal Dam", hjust = 0, size = 2.6) +
-  geom_point(data = map_sites %>% filter(map_type == "tributary"), aes(x, y), shape = 24, size = 2.2, fill = "white") +
+  annotate("segment", x = dam_on_map$x - 5, xend = dam_on_map$x + 5, y = dam_on_map$y, yend = dam_on_map$y,
+           linewidth = 2, colour = dam_colour) +
+  annotate("text", x = dam_on_map$x + 6.2, y = dam_on_map$y + 0.6, label = "Federal Dam", hjust = 0, size = 2.8,
+           colour = dam_colour, fontface = "bold") +
+  geom_point(data = creeks, aes(x, y), shape = 24, size = 2.2, fill = "white") +
   geom_point(data = mainstem, aes(x, y), shape = 21, size = 2.4, fill = "black") +
-  geom_text(data = map_sites %>% filter(map_type == "tributary"), aes(x + 3.2, y - 0.6, label = label),
+  geom_text(data = creeks, aes(label_x, y - 0.6, label = label),
             hjust = 0, size = 2.6, fontface = "italic") +
   annotate("text", x = -12.5, y = 81, label = "Erie Canal", size = 2.6, colour = "#B34F00") +
   annotate("text", x = 3, y = 5, label = "Hudson River", size = 3, colour = "#2F6F9F", angle = 72, fontface = "italic") +
@@ -293,7 +328,7 @@ figure_list <- tibble(
              "11_figures.R (03 popgen)", "09_colony_summary.R",
              "10_sampling_sensitivity.R"),
   caption = c(   ### CHANGED: order and wording match the manuscript
-    "Study area and number of round goby collected at each site in each year, 2021-2024 (371 fish). Circles are sites on the Hudson River and Erie Canal, listed from upstream to downstream; triangles are the four tributaries pooled in the bottom row. Poughkeepsie includes fish from Lloyd and Twaalfkill. The dashed line and the bar on the river mark the Federal Dam at Troy. Inset: New York State, with the Erie Canal route in orange and the mapped area outlined.",
+    "Study area and number of round goby collected at each site in each year, 2021-2024 (371 fish). Circles are sites on the Hudson River and Erie Canal, listed from upstream to downstream; triangles are the mouths of the four small tributaries pooled in the bottom row, with the number of fish from each in parentheses. Poughkeepsie includes fish from Lloyd and Twaalfkill. The dashed line and the bar on the river mark the Federal Dam at Troy. Inset: New York State, with the Erie Canal in orange, the Hudson River in blue and the mapped area outlined.",
     "Total length against date of capture for every fish collected, by year, colored by otolith age. Open symbols are fish whose length overlapped the other age class within 30 days (removed from the strict cohorts).",
     "(A) Pairwise FST between birth cohorts; * marks pairs significant by permutation after Bonferroni correction. (B) Principal components analysis of all analyzed fish, colored by birth cohort, with 95% ellipses.",
     "Sibship results against the number of loci: (A) sibship Nb, (B) number of parents (Chao1), (C) full-sibling pairs and (D) half-sibling pairs. Points are replicate runs; lines join the means.",
