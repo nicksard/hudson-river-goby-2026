@@ -152,8 +152,9 @@ need(!length(unplaced), "Sites with no row in Figure 1 (site_coordinates.csv / s
 creeks_missing <- setdiff(names(site_group_map)[site_group_map == "Tributaries"], map_sites$site)
 need(!length(creeks_missing), "Tributaries without coordinates: ", paste(creeks_missing, collapse = ", "))
 
-year_x  <- setNames(c(-80, -67, -54, -41), 2021:2024)
-total_x <- -29
+### Text in this figure is 8 pt or larger at 7 in wide (size x 2.845 = points)
+year_x  <- setNames(c(-84.5, -71.5, -58.5, -45.5), 2021:2024)
+total_x <- -28
 bubbles <- site_counts %>% left_join(row_table, by = "site") %>%
   mutate(x = year_x[as.character(year)])
 totals  <- bubbles %>% group_by(site, row_y) %>% summarise(n = sum(n), .groups = "drop")
@@ -179,10 +180,10 @@ inset <- ggplot() +   ### CHANGED: neighboring states, Canada and the lakes
   geom_path(data = inset_lines %>% filter(name != "Hudson"), aes(lon, lat, group = piece),
             colour = "#D55E00", linewidth = 0.6) +
   annotate("rect", xmin = -74.25, xmax = -73.35, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
-  annotate("text", x = -76.35, y = 42.62, label = "New York", size = 3.2, fontface = "bold") +
-  annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 2.8, colour = "grey25", fontface = "bold") +
-  annotate("text", x = -77.75, y = 43.68, label = "Lake Ontario", size = 2.1, colour = "#1F5F99", fontface = "italic") +
-  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 2.8, colour = "grey35", fontface = "bold") +
+  annotate("text", x = -76.35, y = 42.62, label = "New York", size = 3.5, fontface = "bold") +
+  annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 3, colour = "grey25", fontface = "bold") +
+  annotate("text", x = -77.75, y = 43.68, label = "Lake Ontario", size = 2.85, colour = "#1F5F99", fontface = "italic") +
+  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 3, colour = "grey35", fontface = "bold") +
   coord_quickmap(xlim = c(-79.95, -71.75), ylim = c(40.4, 45.4), expand = FALSE) +
   theme_void() +
   theme(panel.border = element_rect(fill = NA, colour = "grey30", linewidth = 0.4),
@@ -190,33 +191,36 @@ inset <- ggplot() +   ### CHANGED: neighboring states, Canada and the lakes
 
 figure1 <- ggplot() +
   # bubble panel
-  geom_segment(data = row_table, aes(x = -87, xend = total_x + 4, y = row_y, yend = row_y), colour = "grey90") +
+  geom_segment(data = row_table, aes(x = -87, xend = total_x, y = row_y, yend = row_y), colour = "grey90") +
   annotate("segment", x = -118, xend = total_x + 4, y = dam_y, yend = dam_y, linetype = "dashed", colour = dam_colour) +
-  annotate("text", x = -118, y = dam_y + 1.6, label = "Federal Dam", hjust = 0, size = 2.6, colour = dam_colour) +
+  annotate("text", x = -118, y = dam_y + 1.6, label = "Federal Dam", hjust = 0, size = 3, colour = dam_colour) +
   geom_point(data = bubbles, aes(x, row_y, size = n), shape = 21, fill = "#56B4E9", colour = "black") +
-  geom_text(data = bubbles %>% filter(n >= 20), aes(x, row_y, label = n), size = 2.6) +
-  geom_text(data = bubbles %>% filter(n < 20), aes(x + 1.2 + 0.36 * sqrt(n), row_y + 1.6, label = n), hjust = 0, size = 2.6) +
-  geom_text(data = totals, aes(total_x, row_y, label = n), size = 3, fontface = "bold") +
-  geom_text(data = row_table, aes(-90, row_y, label = label), hjust = 1, size = 3.2) +
-  annotate("point", x = -107, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
-  annotate("text", x = c(year_x, total_x), y = 75, label = c(names(year_x), "All"), size = 3.1, fontface = "bold") +
+  ### CHANGED: every count sits to the right of its dot, on white so it reads clearly
+  geom_rect(data = bubbles, aes(xmin = x + 0.7 + 0.36 * sqrt(n), ymin = row_y - 1.7, ymax = row_y + 1.7,
+                                xmax = x + 1.7 + 0.36 * sqrt(n) + 1.9 * nchar(n)), fill = "white") +
+  geom_text(data = bubbles, aes(x + 1.2 + 0.36 * sqrt(n), row_y, label = n), hjust = 0, size = 3.5) +
+  geom_rect(data = totals, aes(xmin = total_x - 3.6, xmax = total_x + 3.6, ymin = row_y - 1.7, ymax = row_y + 1.7), fill = "white") +
+  geom_text(data = totals, aes(total_x, row_y, label = n), size = 3.7, fontface = "bold") +
+  geom_text(data = row_table, aes(-90, row_y, label = label), hjust = 1, size = 3.6) +
+  annotate("point", x = -108.3, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
+  annotate("text", x = c(year_x, total_x), y = 75, label = c(names(year_x), "All"), size = 3.7, fontface = "bold") +
   # river, leaders and sites
   geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
   geom_path(data = mohawk, aes(x, y, group = piece), colour = "#D55E00", linewidth = 1.1, lineend = "round") +
   geom_segment(data = leaders, aes(x = total_x + 4, xend = x, y = row_y, yend = y), colour = "grey45", linewidth = 0.3) +
   annotate("segment", x = dam_on_map$x - 5, xend = dam_on_map$x + 5, y = dam_on_map$y, yend = dam_on_map$y,
            linewidth = 2, colour = dam_colour) +
-  annotate("text", x = dam_on_map$x + 6.2, y = dam_on_map$y + 0.6, label = "Federal Dam", hjust = 0, size = 2.8,
+  annotate("text", x = dam_on_map$x + 6.2, y = dam_on_map$y + 0.6, label = "Federal Dam", hjust = 0, size = 3.1,
            colour = dam_colour, fontface = "bold") +
   geom_point(data = creeks, aes(x, y), shape = 24, size = 2.2, fill = "white") +
   geom_point(data = mainstem, aes(x, y), shape = 21, size = 2.4, fill = "black") +
   geom_text(data = creeks, aes(label_x, y - 0.6, label = label),
-            hjust = 0, size = 2.6, fontface = "italic") +
+            hjust = 0, size = 2.9, fontface = "italic") +
   annotate("text", x = -11.5, y = 81, label = "Erie Canal", size = 4, colour = "#B34F00", fontface = "bold") +
-  annotate("text", x = -11.5, y = -56.5, label = "Hudson River", size = 4.2, colour = "#1F5F99", angle = 80, fontface = "bold.italic") +
+  annotate("text", x = -10, y = -17, label = "Hudson River", size = 4.4, colour = "#1F5F99", angle = 87, fontface = "bold.italic") +
   # scale bar and north arrow
   annotate("segment", x = 6, xend = 26, y = -68, yend = -68, linewidth = 1) +
-  annotate("text", x = 16, y = -65, label = "20 km", size = 2.8) +
+  annotate("text", x = 16, y = -65, label = "20 km", size = 3.1) +
   annotate("segment", x = 24, xend = 24, y = -58, yend = -48, arrow = grid::arrow(length = grid::unit(2, "mm")), linewidth = 0.6) +
   annotate("text", x = 24, y = -45.5, label = "N", size = 3.2, fontface = "bold") +
   annotation_custom(ggplotGrob(inset), xmin = -118, xmax = -62, ymin = -72, ymax = -33) +
