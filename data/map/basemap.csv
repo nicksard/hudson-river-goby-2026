@@ -1,0 +1,634 @@
+layer,name,piece,lon,lat
+river,Hudson,1,-74.0745,44.1002
+river,Hudson,1,-74.0762,44.092
+river,Hudson,1,-74.0724,44.0904
+river,Hudson,1,-74.067,44.0902
+river,Hudson,1,-74.064,44.0856
+river,Hudson,1,-74.0571,44.0183
+river,Hudson,1,-74.0574,44.0005
+river,Hudson,1,-74.0602,43.9874
+river,Hudson,1,-74.0682,43.9792
+river,Hudson,1,-74.0841,43.9763
+river,Hudson,1,-74.11,43.9773
+river,Hudson,1,-74.1266,43.9762
+river,Hudson,1,-74.1392,43.9666
+river,Hudson,1,-74.1889,43.8698
+river,Hudson,1,-74.1849,43.843
+river,Hudson,1,-74.1461,43.8323
+river,Hudson,1,-74.0855,43.8129
+river,Hudson,1,-74.0714,43.8056
+river,Hudson,1,-74.0651,43.7943
+river,Hudson,1,-74.0517,43.7586
+river,Hudson,1,-74.0465,43.751
+river,Hudson,1,-74.0356,43.7477
+river,Hudson,1,-74.0278,43.7405
+river,Hudson,1,-74.0227,43.7332
+river,Hudson,1,-74.0196,43.7299
+river,Hudson,1,-74.0091,43.728
+river,Hudson,1,-73.9873,43.719
+river,Hudson,1,-73.9752,43.7163
+river,Hudson,1,-73.9302,43.7136
+river,Hudson,1,-73.9131,43.7032
+river,Hudson,1,-73.8962,43.6402
+river,Hudson,1,-73.8725,43.5938
+river,Hudson,1,-73.8441,43.5546
+river,Hudson,1,-73.8146,43.5336
+river,Hudson,1,-73.8117,43.523
+river,Hudson,1,-73.8107,43.5006
+river,Hudson,1,-73.8146,43.4939
+river,Hudson,1,-73.8448,43.4767
+river,Hudson,1,-73.861,43.4604
+river,Hudson,1,-73.8718,43.4433
+river,Hudson,1,-73.8777,43.4232
+river,Hudson,1,-73.8795,43.3978
+river,Hudson,1,-73.8776,43.3732
+river,Hudson,1,-73.8717,43.3524
+river,Hudson,1,-73.8475,43.3015
+river,Hudson,1,-73.8461,43.2842
+river,Hudson,1,-73.8448,43.278
+river,Hudson,1,-73.8393,43.266
+river,Hudson,1,-73.8356,43.2622
+river,Hudson,1,-73.8138,43.2637
+river,Hudson,1,-73.8017,43.2618
+river,Hudson,1,-73.7799,43.2528
+river,Hudson,1,-73.766,43.2508
+river,Hudson,1,-73.7544,43.2539
+river,Hudson,1,-73.747,43.2615
+river,Hudson,1,-73.7414,43.2706
+river,Hudson,1,-73.735,43.278
+river,Hudson,1,-73.7147,43.2841
+river,Hudson,1,-73.6688,43.2828
+river,Hudson,1,-73.6598,43.288
+river,Hudson,1,-73.6574,43.3001
+river,Hudson,1,-73.6507,43.3075
+river,Hudson,1,-73.6409,43.3111
+river,Hudson,1,-73.6289,43.3122
+river,Hudson,1,-73.616,43.3091
+river,Hudson,1,-73.6125,43.3011
+river,Hudson,1,-73.6129,43.2901
+river,Hudson,1,-73.6114,43.278
+river,Hudson,1,-73.5973,43.2403
+river,Hudson,1,-73.5931,43.2222
+river,Hudson,1,-73.5924,43.1038
+river,Hudson,1,-73.5842,43.0856
+river,Hudson,1,-73.6097,43.0196
+river,Hudson,1,-73.622,43.0
+river,Hudson,1,-73.6251,42.991
+river,Hudson,1,-73.6267,42.9783
+river,Hudson,1,-73.6295,42.967
+river,Hudson,1,-73.6735,42.9286
+river,Hudson,1,-73.689,42.8975
+river,Hudson,1,-73.6744,42.8259
+river,Hudson,1,-73.6803,42.784
+river,Hudson,1,-73.7021,42.7601
+river,Hudson,1,-73.7076,42.7498
+river,Hudson,1,-73.7084,42.739
+river,Hudson,1,-73.7069,42.7148
+river,Hudson,1,-73.711,42.7054
+river,Hudson,1,-73.7355,42.6752
+river,Hudson,1,-73.7554,42.6406
+river,Hudson,1,-73.7636,42.6188
+river,Hudson,1,-73.7678,42.5972
+river,Hudson,1,-73.7725,42.5333
+river,Hudson,1,-73.7853,42.4974
+river,Hudson,1,-73.7965,42.3967
+river,Hudson,1,-73.7928,42.3748
+river,Hudson,1,-73.7778,42.3365
+river,Hudson,1,-73.7759,42.3184
+river,Hudson,1,-73.7836,42.3043
+river,Hudson,1,-73.8,42.2861
+river,Hudson,1,-73.8189,42.2705
+river,Hudson,1,-73.8343,42.2639
+river,Hudson,1,-73.8482,42.2547
+river,Hudson,1,-73.9424,42.1054
+river,Hudson,1,-73.9447,42.0849
+river,Hudson,1,-73.9404,42.0441
+river,Hudson,1,-73.956,41.9754
+river,Hudson,1,-73.951,41.9588
+river,Hudson,1,-73.9471,41.9501
+river,Hudson,1,-73.9488,41.9395
+river,Hudson,1,-73.9526,41.9282
+river,Hudson,1,-73.9547,41.9175
+river,Hudson,1,-73.9527,41.906
+river,Hudson,1,-73.9435,41.885
+river,Hudson,1,-73.9404,41.8728
+river,Hudson,1,-73.9418,41.8561
+river,Hudson,1,-73.9522,41.8171
+river,Hudson,1,-73.9547,41.8008
+river,Hudson,1,-73.9526,41.782
+river,Hudson,1,-73.9481,41.7654
+river,Hudson,1,-73.941,41.7369
+river,Hudson,1,-73.9473,41.6483
+river,Hudson,1,-73.9569,41.6087
+river,Hudson,1,-73.9806,41.5675
+river,Hudson,1,-73.9879,41.5477
+river,Hudson,1,-73.9957,41.5097
+river,Hudson,1,-73.9943,41.4866
+river,Hudson,1,-73.9875,41.4698
+river,Hudson,1,-73.9677,41.4409
+river,Hudson,1,-73.9615,41.4261
+river,Hudson,1,-73.9583,41.4095
+river,Hudson,1,-73.9583,41.3914
+river,Hudson,1,-73.9615,41.3725
+river,Hudson,1,-73.9739,41.3385
+river,Hudson,1,-73.9723,41.3214
+river,Hudson,1,-73.9493,41.3092
+river,Mohawk,2,-75.4395,43.211
+river,Mohawk,2,-75.4385,43.2067
+river,Mohawk,2,-75.3915,43.1958
+river,Mohawk,2,-75.3676,43.1893
+river,Mohawk,2,-75.3628,43.1887
+river,Mohawk,2,-75.3442,43.1822
+river,Mohawk,2,-75.2905,43.1341
+river,Mohawk,2,-75.2689,43.1263
+river,Mohawk,2,-75.1912,43.1232
+river,Mohawk,2,-75.1705,43.1202
+river,Mohawk,2,-75.0873,43.0851
+river,Mohawk,2,-75.0199,43.0399
+river,Mohawk,2,-75.0032,43.036
+river,Mohawk,2,-74.928,43.0429
+river,Mohawk,2,-74.8814,43.0568
+river,Mohawk,2,-74.8546,43.061
+river,Mohawk,2,-74.8349,43.0538
+river,Mohawk,2,-74.8189,43.0438
+river,Mohawk,2,-74.6709,43.0054
+river,Mohawk,2,-74.6496,42.9931
+river,Mohawk,2,-74.6377,42.9757
+river,Mohawk,2,-74.6323,42.9578
+river,Mohawk,2,-74.6245,42.9415
+river,Mohawk,2,-74.6052,42.9286
+river,Mohawk,2,-74.5919,42.925
+river,Mohawk,2,-74.5062,42.9143
+river,Mohawk,2,-74.4827,42.9173
+river,Mohawk,2,-74.4652,42.9247
+river,Mohawk,2,-74.4346,42.9422
+river,Mohawk,2,-74.4143,42.9489
+river,Mohawk,2,-74.3711,42.9548
+river,Mohawk,2,-74.3356,42.9544
+river,Mohawk,2,-74.3004,42.9491
+river,Mohawk,2,-74.2889,42.9519
+river,Mohawk,2,-74.2631,42.9644
+river,Mohawk,2,-74.2507,42.9678
+river,Mohawk,2,-74.2375,42.9683
+river,Mohawk,2,-74.2252,42.9674
+river,Mohawk,2,-74.2135,42.965
+river,Mohawk,2,-74.2023,42.961
+river,Mohawk,2,-74.1938,42.9549
+river,Mohawk,2,-74.1749,42.9378
+river,Mohawk,2,-74.1647,42.9343
+river,Mohawk,2,-74.1422,42.9316
+river,Mohawk,2,-74.0868,42.9156
+river,Mohawk,2,-74.0658,42.9064
+river,Mohawk,2,-74.0343,42.8828
+river,Mohawk,2,-74.0081,42.8582
+river,Mohawk,2,-73.9779,42.841
+river,Mohawk,2,-73.9343,42.8392
+river,Mohawk,2,-73.9076,42.8423
+river,Mohawk,2,-73.8881,42.8402
+river,Mohawk,2,-73.8718,42.8316
+river,Mohawk,2,-73.8331,42.798
+river,Mohawk,2,-73.8148,42.7963
+river,Mohawk,2,-73.7698,42.8119
+river,Mohawk,2,-73.7429,42.8127
+river,Mohawk,2,-73.7052,42.7939
+river,Mohawk,2,-73.6804,42.7908
+canal,Erie Canal,3,-76.2786,43.2108
+canal,Erie Canal,3,-76.2702,43.2178
+canal,Erie Canal,3,-76.2512,43.2206
+canal,Erie Canal,3,-76.2301,43.2121
+canal,Erie Canal,3,-76.2122,43.2166
+canal,Erie Canal,3,-76.2071,43.2341
+canal,Erie Canal,3,-76.1941,43.2478
+canal,Erie Canal,3,-76.1682,43.2613
+canal,Erie Canal,3,-76.1483,43.2683
+canal,Erie Canal,3,-76.1203,43.2637
+canal,Erie Canal,4,-76.1203,43.2637
+canal,Erie Canal,4,-76.1202,43.2637
+canal,Erie Canal,5,-75.7324,43.2061
+canal,Erie Canal,5,-75.7042,43.2044
+canal,Erie Canal,5,-75.6698,43.2132
+canal,Erie Canal,5,-75.6442,43.2144
+canal,Erie Canal,5,-75.6186,43.2155
+canal,Erie Canal,5,-75.5908,43.2108
+canal,Erie Canal,5,-75.5631,43.206
+canal,Erie Canal,5,-75.5432,43.208
+canal,Erie Canal,5,-75.5225,43.2081
+canal,Erie Canal,5,-75.5009,43.2062
+canal,Erie Canal,5,-75.4776,43.2062
+canal,Erie Canal,5,-75.4589,43.2075
+canal,Erie Canal,5,-75.4402,43.2088
+canal,Erie Canal,6,-78.8931,43.0294
+canal,Erie Canal,6,-78.8724,43.0253
+canal,Erie Canal,6,-78.8518,43.0213
+canal,Erie Canal,6,-78.8304,43.0258
+canal,Erie Canal,6,-78.8245,43.0403
+canal,Erie Canal,6,-78.8187,43.0487
+canal,Erie Canal,6,-78.7963,43.0572
+canal,Erie Canal,6,-78.7739,43.0658
+canal,Erie Canal,6,-78.7499,43.0678
+canal,Erie Canal,6,-78.7339,43.0772
+canal,Erie Canal,6,-78.7281,43.0894
+canal,Erie Canal,6,-78.7317,43.0965
+canal,Erie Canal,6,-78.7296,43.1166
+canal,Erie Canal,6,-78.7167,43.136
+canal,Erie Canal,6,-78.6954,43.1536
+canal,Erie Canal,6,-78.6701,43.1657
+canal,Erie Canal,6,-78.637,43.1761
+canal,Erie Canal,6,-78.6038,43.1866
+canal,Erie Canal,6,-78.5706,43.197
+canal,Erie Canal,6,-78.5391,43.2034
+canal,Erie Canal,6,-78.5075,43.2099
+canal,Erie Canal,6,-78.4785,43.2126
+canal,Erie Canal,6,-78.4456,43.2127
+canal,Erie Canal,6,-78.4177,43.2164
+canal,Erie Canal,6,-78.3897,43.22
+canal,Erie Canal,6,-78.3666,43.2266
+canal,Erie Canal,6,-78.3433,43.2332
+canal,Erie Canal,6,-78.3105,43.2391
+canal,Erie Canal,6,-78.2776,43.245
+canal,Erie Canal,6,-78.2447,43.2509
+canal,Erie Canal,6,-78.2172,43.25
+canal,Erie Canal,6,-78.1909,43.2474
+canal,Erie Canal,6,-78.1604,43.2498
+canal,Erie Canal,6,-78.13,43.2521
+canal,Erie Canal,6,-78.1024,43.2524
+canal,Erie Canal,6,-78.0777,43.2505
+canal,Erie Canal,6,-78.0531,43.2486
+canal,Erie Canal,6,-78.0299,43.2399
+canal,Erie Canal,6,-78.0066,43.2313
+canal,Erie Canal,6,-77.9834,43.2226
+canal,Erie Canal,6,-77.9624,43.2164
+canal,Erie Canal,6,-77.9374,43.2147
+canal,Erie Canal,6,-77.9125,43.213
+canal,Erie Canal,6,-77.8832,43.2064
+canal,Erie Canal,6,-77.854,43.1998
+canal,Erie Canal,6,-77.8256,43.1977
+canal,Erie Canal,6,-77.7972,43.1955
+canal,Erie Canal,6,-77.7686,43.1933
+canal,Erie Canal,6,-77.7403,43.1912
+canal,Erie Canal,6,-77.7081,43.1851
+canal,Erie Canal,6,-77.6835,43.1766
+canal,Erie Canal,6,-77.6707,43.1588
+canal,Erie Canal,6,-77.6579,43.141
+canal,Erie Canal,6,-77.64,43.1263
+canal,Erie Canal,6,-77.6331,43.1207
+canal,Erie Canal,6,-77.622,43.1116
+canal,Erie Canal,6,-77.5956,43.0972
+canal,Erie Canal,6,-77.5706,43.0884
+canal,Erie Canal,6,-77.5504,43.0842
+canal,Erie Canal,6,-77.5263,43.0846
+canal,Erie Canal,6,-77.5062,43.0811
+canal,Erie Canal,6,-77.4937,43.0693
+canal,Erie Canal,6,-77.4759,43.0665
+canal,Erie Canal,6,-77.4586,43.0768
+canal,Erie Canal,6,-77.4473,43.091
+canal,Erie Canal,6,-77.4297,43.0938
+canal,Erie Canal,6,-77.4058,43.0851
+canal,Erie Canal,6,-77.382,43.0765
+canal,Erie Canal,6,-77.3575,43.0717
+canal,Erie Canal,6,-77.3323,43.0709
+canal,Erie Canal,6,-77.3072,43.0701
+canal,Erie Canal,6,-77.2776,43.065
+canal,Erie Canal,6,-77.248,43.0598
+canal,Erie Canal,6,-77.2213,43.06
+canal,Erie Canal,6,-77.1945,43.0601
+canal,Erie Canal,6,-77.1745,43.0544
+canal,Erie Canal,6,-77.1612,43.043
+canal,Erie Canal,6,-77.1422,43.0394
+canal,Erie Canal,6,-77.1177,43.0437
+canal,Erie Canal,6,-77.0912,43.0451
+canal,Erie Canal,6,-77.0657,43.0484
+canal,Erie Canal,6,-77.0475,43.0581
+canal,Erie Canal,6,-77.0287,43.0635
+canal,Erie Canal,6,-77.0046,43.0633
+canal,Erie Canal,6,-76.981,43.0585
+canal,Erie Canal,6,-76.9634,43.0465
+canal,Erie Canal,6,-76.9507,43.0414
+canal,Erie Canal,6,-76.9387,43.0575
+canal,Erie Canal,6,-76.9268,43.0736
+canal,Erie Canal,6,-76.9063,43.0818
+canal,Erie Canal,6,-76.8868,43.0842
+canal,Erie Canal,6,-76.8693,43.0768
+canal,Erie Canal,6,-76.8531,43.0657
+canal,Erie Canal,6,-76.8345,43.0479
+canal,Erie Canal,6,-76.8158,43.0302
+canal,Erie Canal,6,-76.7899,43.0117
+canal,Erie Canal,6,-76.7619,43.0029
+canal,Erie Canal,6,-76.741,43.0049
+canal,Erie Canal,6,-76.7351,43.0066
+canal,Erie Canal,7,-76.1202,43.2637
+canal,Erie Canal,7,-76.0866,43.2537
+canal,Erie Canal,7,-76.0529,43.2437
+canal,Erie Canal,7,-76.0235,43.2386
+canal,Erie Canal,7,-75.994,43.2335
+canal,Erie Canal,7,-75.9645,43.2283
+canal,Erie Canal,7,-75.9352,43.2232
+canal,Erie Canal,7,-75.9035,43.2198
+canal,Erie Canal,7,-75.8717,43.2164
+canal,Erie Canal,7,-75.8399,43.2129
+canal,Erie Canal,7,-75.8083,43.2095
+canal,Erie Canal,7,-75.7769,43.206
+canal,Erie Canal,7,-75.7546,43.2061
+canal,Erie Canal,7,-75.7324,43.2061
+canal,Erie Canal,7,-75.7324,43.2061
+state,New York,8,-79.0652,43.1057
+state,New York,8,-79.0486,43.1706
+state,New York,8,-79.0586,43.2782
+state,New York,8,-78.6894,43.3614
+state,New York,8,-78.3802,43.3962
+state,New York,8,-78.227,43.38
+state,New York,8,-78.1066,43.3941
+state,New York,8,-77.7488,43.3446
+state,New York,8,-77.5832,43.2572
+state,New York,8,-77.3667,43.2978
+state,New York,8,-76.9831,43.2843
+state,New York,8,-76.9837,43.2631
+state,New York,8,-76.9471,43.2593
+state,New York,8,-76.9301,43.3008
+state,New York,8,-76.827,43.3167
+state,New York,8,-76.751,43.3538
+state,New York,8,-76.7128,43.3388
+state,New York,8,-76.6331,43.4271
+state,New York,8,-76.4904,43.4842
+state,New York,8,-76.4193,43.5339
+state,New York,8,-76.3341,43.521
+state,New York,8,-76.2668,43.5313
+state,New York,8,-76.1881,43.5866
+state,New York,8,-76.2154,43.6013
+state,New York,8,-76.2104,43.6234
+state,New York,8,-76.1682,43.6684
+state,New York,8,-76.1917,43.6714
+state,New York,8,-76.2097,43.6481
+state,New York,8,-76.2204,43.6952
+state,New York,8,-76.2097,43.7373
+state,New York,8,-76.2432,43.8192
+state,New York,8,-76.3032,43.8586
+state,New York,8,-76.229,43.9013
+state,New York,8,-76.2432,43.8745
+state,New York,8,-76.2159,43.8604
+state,New York,8,-76.1458,43.9169
+state,New York,8,-76.1335,43.9566
+state,New York,8,-76.0719,43.9763
+state,New York,8,-76.0579,43.9996
+state,New York,8,-76.0818,44.0111
+state,New York,8,-76.1439,43.9837
+state,New York,8,-76.206,43.9837
+state,New York,8,-76.1265,44.0588
+state,New York,8,-76.1613,44.0452
+state,New York,8,-76.147,44.0664
+state,New York,8,-76.201,44.072
+state,New York,8,-76.2097,44.0856
+state,New York,8,-76.2747,44.062
+state,New York,8,-76.3043,44.0335
+state,New York,8,-76.3115,44.0726
+state,New York,8,-76.3607,44.0959
+state,New York,8,-76.3575,44.1315
+state,New York,8,-76.1835,44.223
+state,New York,8,-76.0538,44.2657
+state,New York,8,-75.909,44.3637
+state,New York,8,-75.8529,44.3811
+state,New York,8,-75.8454,44.4014
+state,New York,8,-75.7702,44.4462
+state,New York,8,-75.7915,44.4965
+state,New York,8,-75.6997,44.5817
+state,New York,8,-75.2702,44.8638
+state,New York,8,-74.8865,45.0094
+state,New York,8,-74.6959,44.998
+state,New York,8,-73.3513,45.0046
+state,New York,8,-73.3474,44.993
+state,New York,8,-73.3369,44.9407
+state,New York,8,-73.3778,44.857
+state,New York,8,-73.3365,44.7894
+state,New York,8,-73.3773,44.6187
+state,New York,8,-73.3667,44.574
+state,New York,8,-73.2931,44.4543
+state,New York,8,-73.3327,44.3638
+state,New York,8,-73.3171,44.2937
+state,New York,8,-73.3246,44.2419
+state,New York,8,-73.3809,44.2011
+state,New York,8,-73.4385,44.0597
+state,New York,8,-73.4113,44.0149
+state,New York,8,-73.4008,43.9201
+state,New York,8,-73.3786,43.8753
+state,New York,8,-73.3864,43.8268
+state,New York,8,-73.3634,43.7795
+state,New York,8,-73.425,43.6069
+state,New York,8,-73.4067,43.5703
+state,New York,8,-73.376,43.5846
+state,New York,8,-73.352,43.6251
+state,New York,8,-73.3089,43.6263
+state,New York,8,-73.247,43.552
+state,New York,8,-73.2665,42.8637
+state,New York,8,-73.2881,42.7974
+state,New York,8,-73.2655,42.7456
+state,New York,8,-73.5072,42.079
+state,New York,8,-73.4805,42.0545
+state,New York,8,-73.5447,41.2949
+state,New York,8,-73.4841,41.2179
+state,New York,8,-73.723,41.1035
+state,New York,8,-73.6429,41.0011
+state,New York,8,-73.677,40.9548
+state,New York,8,-73.7108,40.953
+state,New York,8,-73.7828,40.876
+state,New York,8,-73.8117,40.871
+state,New York,8,-73.8199,40.8391
+state,New York,8,-73.7977,40.8132
+state,New York,8,-73.9268,40.8048
+state,New York,8,-73.9323,40.8178
+state,New York,8,-73.8754,41.0133
+state,New York,8,-73.8716,41.1155
+state,New York,8,-73.8859,41.1876
+state,New York,8,-73.957,41.2578
+state,New York,8,-73.9473,41.3111
+state,New York,8,-73.985,41.2696
+state,New York,8,-73.9631,41.2057
+state,New York,8,-73.9179,41.1635
+state,New York,8,-73.9071,40.9908
+state,New York,8,-74.699,41.3563
+state,New York,8,-74.7416,41.4314
+state,New York,8,-74.8863,41.4483
+state,New York,8,-74.9226,41.4786
+state,New York,8,-74.9672,41.4869
+state,New York,8,-75.061,41.6054
+state,New York,8,-75.0576,41.6879
+state,New York,8,-75.0713,41.7258
+state,New York,8,-75.0514,41.7531
+state,New York,8,-75.0559,41.7749
+state,New York,8,-75.106,41.7972
+state,New York,8,-75.0789,41.8281
+state,New York,8,-75.1647,41.8766
+state,New York,8,-75.2491,41.8824
+state,New York,8,-75.2631,41.948
+state,New York,8,-75.3394,41.984
+state,New York,8,-75.339,41.9974
+state,New York,8,-79.7629,41.9999
+state,New York,8,-79.763,42.2685
+state,New York,8,-79.4708,42.4071
+state,New York,8,-79.3684,42.4898
+state,New York,8,-79.2352,42.5569
+state,New York,8,-79.1561,42.5769
+state,New York,8,-79.0313,42.7141
+state,New York,8,-78.8806,42.7806
+state,New York,8,-78.8694,42.8545
+state,New York,8,-78.909,42.9523
+state,New York,8,-78.9364,42.9796
+state,New York,8,-78.888,43.0515
+state,New York,8,-78.9149,43.0765
+state,New York,8,-79.0262,43.0865
+state,New York,8,-79.0652,43.1057
+state,New York,9,-74.1261,40.6335
+state,New York,9,-74.0767,40.6487
+state,New York,9,-74.0536,40.6027
+state,New York,9,-74.1339,40.5327
+state,New York,9,-74.2508,40.5014
+state,New York,9,-74.2416,40.5392
+state,New York,9,-74.2015,40.5699
+state,New York,9,-74.1918,40.6283
+state,New York,9,-74.1709,40.6434
+state,New York,9,-74.1261,40.6335
+state,New York,10,-71.9189,41.0649
+state,New York,10,-71.9309,41.0788
+state,New York,10,-71.9033,41.0847
+state,New York,10,-71.8574,41.0717
+state,New York,10,-71.885,41.0454
+state,New York,10,-72.4067,40.8621
+state,New York,10,-72.4608,40.8526
+state,New York,10,-72.4474,40.8791
+state,New York,10,-72.4966,40.8841
+state,New York,10,-72.4908,40.8469
+state,New York,10,-72.5023,40.8391
+state,New York,10,-72.724,40.7704
+state,New York,10,-72.6505,40.7975
+state,New York,10,-72.727,40.8078
+state,New York,10,-72.7652,40.7831
+state,New York,10,-72.828,40.7897
+state,New York,10,-72.8179,40.7684
+state,New York,10,-72.8528,40.7494
+state,New York,10,-72.8791,40.7457
+state,New York,10,-72.8893,40.7656
+state,New York,10,-72.9468,40.7419
+state,New York,10,-73.0122,40.7496
+state,New York,10,-73.0334,40.7314
+state,New York,10,-73.0991,40.7204
+state,New York,10,-73.1294,40.7301
+state,New York,10,-73.158,40.6997
+state,New York,10,-73.2333,40.7145
+state,New York,10,-73.275,40.6869
+state,New York,10,-73.5611,40.638
+state,New York,10,-73.6529,40.6014
+state,New York,10,-73.668,40.626
+state,New York,10,-73.6958,40.6215
+state,New York,10,-73.7104,40.5951
+state,New York,10,-73.5818,40.5845
+state,New York,10,-73.7681,40.5896
+state,New York,10,-73.9395,40.542
+state,New York,10,-73.9395,40.5555
+state,New York,10,-73.7898,40.6003
+state,New York,10,-73.7714,40.6233
+state,New York,10,-73.8296,40.6488
+state,New York,10,-73.8688,40.6401
+state,New York,10,-73.8929,40.6143
+state,New York,10,-73.8778,40.5821
+state,New York,10,-73.9881,40.5694
+state,New York,10,-74.0038,40.5706
+state,New York,10,-74.0117,40.5793
+state,New York,10,-73.9981,40.5896
+state,New York,10,-74.04,40.6198
+state,New York,10,-74.0155,40.6778
+state,New York,10,-73.9693,40.7087
+state,New York,10,-73.9568,40.7432
+state,New York,10,-73.9086,40.7887
+state,New York,10,-73.8609,40.7764
+state,New York,10,-73.8231,40.7974
+state,New York,10,-73.779,40.7922
+state,New York,10,-73.7575,40.7711
+state,New York,10,-73.7555,40.8328
+state,New York,10,-73.7398,40.8343
+state,New York,10,-73.7146,40.8048
+state,New York,10,-73.6969,40.8219
+state,New York,10,-73.7331,40.8437
+state,New York,10,-73.7202,40.8662
+state,New York,10,-73.6744,40.8568
+state,New York,10,-73.6533,40.8239
+state,New York,10,-73.6534,40.8678
+state,New York,10,-73.6327,40.8996
+state,New York,10,-73.5205,40.9176
+state,New York,10,-73.5153,40.9004
+state,New York,10,-73.5491,40.891
+state,New York,10,-73.5113,40.8773
+state,New York,10,-73.5076,40.8936
+state,New York,10,-73.4934,40.892
+state,New York,10,-73.4798,40.8772
+state,New York,10,-73.4681,40.8936
+state,New York,10,-73.4941,40.9271
+state,New York,10,-73.4857,40.9456
+state,New York,10,-73.4313,40.9333
+state,New York,10,-73.4408,40.9147
+state,New York,10,-73.4203,40.9004
+state,New York,10,-73.3583,40.9004
+state,New York,10,-73.3606,40.9251
+state,New York,10,-73.3996,40.9254
+state,New York,10,-73.4019,40.9544
+state,New York,10,-73.3741,40.9361
+state,New York,10,-73.2353,40.9078
+state,New York,10,-73.1787,40.919
+state,New York,10,-73.1481,40.9456
+state,New York,10,-73.1528,40.9625
+state,New York,10,-73.1131,40.9735
+state,New York,10,-73.0913,40.9483
+state,New York,10,-73.0762,40.9719
+state,New York,10,-72.7811,40.9651
+state,New York,10,-72.6283,40.9836
+state,New York,10,-72.4717,41.056
+state,New York,10,-72.4452,41.0858
+state,New York,10,-72.4129,41.0898
+state,New York,10,-72.3434,41.1407
+state,New York,10,-72.2755,41.1626
+state,New York,10,-72.2472,41.1557
+state,New York,10,-72.2469,41.1354
+state,New York,10,-72.2895,41.1133
+state,New York,10,-72.3044,41.1319
+state,New York,10,-72.4123,41.0649
+state,New York,10,-72.4153,41.0544
+state,New York,10,-72.3851,41.0445
+state,New York,10,-72.3905,41.0315
+state,New York,10,-72.4374,41.0257
+state,New York,10,-72.4377,40.9842
+state,New York,10,-72.4549,41.0037
+state,New York,10,-72.5207,40.9852
+state,New York,10,-72.58,40.9329
+state,New York,10,-72.6159,40.9277
+state,New York,10,-72.6246,40.9078
+state,New York,10,-72.4808,40.8979
+state,New York,10,-72.3672,40.9946
+state,New York,10,-72.3265,40.9992
+state,New York,10,-72.3215,41.0358
+state,New York,10,-72.3067,41.0355
+state,New York,10,-72.2985,41.006
+state,New York,10,-72.2701,41.0024
+state,New York,10,-72.2337,41.0441
+state,New York,10,-72.1868,41.0092
+state,New York,10,-72.18,41.0471
+state,New York,10,-72.1554,41.055
+state,New York,10,-72.109,41.0014
+state,New York,10,-71.9927,41.0496
+state,New York,10,-71.9588,41.0463
+state,New York,10,-71.9581,41.0697
+state,New York,10,-71.9189,41.0649
+state,New York,11,-76.0515,44.3402
+state,New York,11,-76.0078,44.3537
+state,New York,11,-75.9961,44.3402
+state,New York,11,-75.9607,44.3761
+state,New York,11,-75.9552,44.3605
+state,New York,11,-75.9143,44.3811
+state,New York,11,-75.9533,44.3372
+state,New York,11,-76.0217,44.3007
+state,New York,11,-76.0515,44.3402
+canal,Erie Canal link,20,-76.7400,43.0600
+canal,Erie Canal link,20,-76.5000,43.0700
+canal,Erie Canal link,20,-76.2800,43.2100
+river,Hudson,21,-73.9900,41.3092
+river,Hudson,21,-73.9500,41.2000
+river,Hudson,21,-73.8900,41.0500
+river,Hudson,21,-73.9400,40.8500
+river,Hudson,21,-74.0200,40.7000

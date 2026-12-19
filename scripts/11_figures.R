@@ -7,45 +7,41 @@
 # Author:   Nick Sard
 # Coauthor: Claude (Anthropic), coding assistant
 # Created:  2026-11-18
+# Updated:  2026-12-19 (renumbered; Figure 1 is now a map)
 #
 # Description:
-#   The analysis scripts each draw the figures for their own step, under their
-#   own names. This script collects the five figures the manuscript cites into
-#   results/figures/ as Figure1.png ... Figure5.png, so there is one folder to
-#   share with coauthors and, later, to upload to the journal. Three are drawn
-#   here and two are copied:
+#   Collects the five figures the manuscript cites into results/figures/ as
+#   Figure1.png ... Figure5.png. Three are drawn here and two are copied, so
+#   each figure has one piece of code behind it:
 #
-#     Figure 1  Collection sites by river km and year     drawn here (02)
-#     Figure 2  Pairwise Fst among cohorts + PCA          drawn here (03)
-#     Figure 3  Locus sweep                                copied from 09
-#     Figure 4  LD and sibship Nb against sample size      copied from 10
-#     Figure 5  Length by date of capture and age class    drawn here (02)
+#     Figure 1  Study-area map + fish collected by site and year   here (02)
+#     Figure 2  Length by date of capture and age class            here (02)
+#     Figure 3  Pairwise Fst among cohorts + PCA                   here (03)
+#     Figure 4  Locus sweep                                        copied from 09
+#     Figure 5  LD and sibship Nb against sample size              copied from 10
 #
-#   Figures 3 and 4 are copied rather than redrawn so each figure has one
-#   piece of code behind it. If 09 or 10 has not produced its figure yet, that
-#   figure is reported as missing and the others are still written.
+#   Figure 1 is drawn in kilometres from a local origin, so it needs no
+#   mapping packages. The base layer (data/map/basemap.csv) is Natural Earth
+#   1:10m rivers and the New York State outline (public domain); two short
+#   gaps in the inset (canal near Syracuse, Hudson below 41.3 N) are joined
+#   with generalized lines. Site points
+#   and their sources are in data/map/site_coordinates.csv; they mark sites at
+#   the scale of the figure and are not exact capture positions.
 #
-#   Figure 1 is a schematic: sites placed in river order, labelled with river
-#   km, with the number of fish collected in each year. It needs nothing beyond
-#   site_rkm in 00_config.R. A geographic map (with a regional inset) needs
-#   site coordinates, which are not in the metadata yet; it would replace this
-#   panel or sit beside it.
-#
-#   Figures 1 and 5 use every fish collected (the 371 in Table 1), not only
-#   the 321 analysed, because they describe the sampling. The negative-control
-#   well renamed in 00_config.R (2024999) is not a fish and is left out.
+#   Figures 1 and 2 use every fish collected (371), not only the 321 analysed.
+#   The negative-control well renamed in 00_config.R (2024999) is not a fish.
 #
 # Inputs:   results/02_metadata/sample_metadata.csv                   (02)
-#           results/03_popgen/cohort/pairwise_fst.csv                  (03)
-#           results/03_popgen/cohort/pca_scores.csv                    (03)
+#           data/map/site_coordinates.csv, data/map/basemap.csv
+#           results/03_popgen/cohort/{pairwise_fst,pca_scores}.csv     (03)
 #           results/03_popgen/pca_variance.csv                         (03)
-#           results/09_colony/Figure3_locus_sweep.png                  (09, optional)
-#           results/10_sampling_sensitivity/Figure4_sampling_sensitivity.png
+#           results/09_colony/Figure4_locus_sweep.png                  (09, optional)
+#           results/10_sampling_sensitivity/Figure5_sampling_sensitivity.png
 #                                                                      (10, optional)
 # Outputs:  results/figures/Figure1.png ... Figure5.png
 #           results/figures/figure_list.csv   file, source and caption of each
 #
-# Usage:    Rscript scripts/11_figures.R
+# Usage:    source("scripts/11_figures.R")   # in the RStudio project
 # =============================================================================
 
 source("scripts/00_config.R")
@@ -63,10 +59,12 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 fst_file      <- file.path(paths$dir_popgen, "cohort", "pairwise_fst.csv")
 pca_file      <- file.path(paths$dir_popgen, "cohort", "pca_scores.csv")
 variance_file <- file.path(paths$dir_popgen, "pca_variance.csv")
-figure3_file  <- project_path("results/09_colony/Figure3_locus_sweep.png")
-figure4_file  <- project_path("results/10_sampling_sensitivity/Figure4_sampling_sensitivity.png")
+locus_sweep_file <- project_path("results/09_colony/Figure4_locus_sweep.png")   ### CHANGED
+sample_size_file <- project_path("results/10_sampling_sensitivity/Figure5_sampling_sensitivity.png")   ### CHANGED
+map_sites_file   <- project_path("data/map/site_coordinates.csv")   ### NEW
+basemap_file     <- project_path("data/map/basemap.csv")            ### NEW
 
-for (f in c(paths$sample_meta, fst_file, pca_file, variance_file)) {
+for (f in c(paths$sample_meta, map_sites_file, basemap_file, fst_file, pca_file, variance_file)) {
   need(file.exists(f), "Input not found: ", f, "\n  Run 02 and 03 first (scripts/run_all.R).")
 }
 
@@ -86,7 +84,7 @@ site_label <- function(site) gsub("_", " ", site)
 
 
 # =============================================================================
-# Fish collected (Figures 1 and 5)
+# Fish collected (Figures 1 and 2)
 # =============================================================================
 sample_metadata <- read_csv(paths$sample_meta, col_types = sample_id_col_types,
                             show_col_types = FALSE)
@@ -96,51 +94,108 @@ collected <- sample_metadata %>%
   mutate(collection_year = as.integer(collection_year))
 msg(sprintf("  fish collected: %d (Table 1 has 371)", nrow(collected)))
 if (nrow(collected) != 371)
-  msg("  !! count differs from Table 1; check the workbook before sharing Figures 1 and 5")
+  msg("  !! count differs from Table 1; check the workbook before sharing Figures 1 and 2")
 
 
 # =============================================================================
-# Figure 1. Collection sites by river km and year
+# Figure 1. Study-area map with fish collected by site and year   ### NEW
 # =============================================================================
+map_sites <- read_csv(map_sites_file, show_col_types = FALSE)
+basemap   <- read_csv(basemap_file, show_col_types = FALSE)
+
+# Longitude/latitude -> kilometres from 42.15 N, 73.75 W. Good to well under
+# 1% over the 155 km shown.
+to_km <- function(d) d %>% mutate(x = (lon + 73.75) * 111.32 * cos(42.15 * pi / 180),
+                                  y = (lat - 42.15) * 111.1)
+map_sites <- to_km(map_sites)
+rivers    <- to_km(basemap %>% filter(layer == "river"))
+
 site_counts <- collected %>%
   filter(!is.na(region)) %>%
-  count(region, collection_year, name = "n")
-unplaced <- setdiff(unique(site_counts$region), names(site_rkm))
-need(!length(unplaced), "Sites without a river km in site_rkm (00_config.R): ",
+  mutate(site = group_sites(region), year = collection_year) %>%
+  count(site, year, name = "n")
+
+# Rows of the bubble panel: river order, with the pooled tributaries last
+mainstem <- map_sites %>% filter(map_type == "mainstem") %>% arrange(desc(y))
+row_table <- tibble(site = c(mainstem$site, "Tributaries"),
+                    label = c(mainstem$label, "Tributaries")) %>%
+  mutate(row_y = seq(64, -27, length.out = n()))
+unplaced <- setdiff(site_counts$site, row_table$site)
+need(!length(unplaced), "Sites with no row in Figure 1 (site_coordinates.csv / site_group_map): ",
      paste(unplaced, collapse = ", "))
+creeks_missing <- setdiff(names(site_group_map)[site_group_map == "Tributaries"], map_sites$site)
+need(!length(creeks_missing), "Tributaries without coordinates: ", paste(creeks_missing, collapse = ", "))
 
-# Sites in river order, top to bottom. Sites share river km (Lloyd and
-# Poughkeepsie are both 121), so position is rank, and the km is in the label.
-sites_present <- region_downstream_order[region_downstream_order %in% site_counts$region]
-site_position <- setNames(seq_along(sites_present), sites_present)
-site_counts <- site_counts %>%
-  mutate(y = site_position[region],
-         year = collection_year)
-# The Federal Dam at Troy sits between the sites above it and Troy
-above_dam <- intersect(c("Lock_C1", "Mohawk_River"), sites_present)
-dam_y <- if (length(above_dam)) max(site_position[above_dam]) + 0.5 else NA
+year_x  <- setNames(c(-80, -67, -54, -41), 2021:2024)
+total_x <- -29
+bubbles <- site_counts %>% left_join(row_table, by = "site") %>%
+  mutate(x = year_x[as.character(year)])
+totals  <- bubbles %>% group_by(site, row_y) %>% summarise(n = sum(n), .groups = "drop")
+leaders <- mainstem %>% left_join(row_table %>% select(site, row_y), by = "site")
+dam_y      <- mean(row_table$row_y[row_table$site %in% c("Erie_Canal", "Troy")])
+dam_on_map <- to_km(tibble(lat = 42.7515, lon = -73.6870))   # Federal Dam at Troy
 
-figure1 <- ggplot(site_counts, aes(year, y)) +
-  { if (!is.na(dam_y)) geom_hline(yintercept = dam_y, linetype = "dashed", colour = "grey40") } +
-  { if (!is.na(dam_y)) annotate("text", x = min(site_counts$year) - 0.45, y = dam_y - 0.15, label = "Federal Dam, Troy",
-                                hjust = 0, vjust = 0, size = 3, colour = "grey30") } +
-  geom_point(aes(size = n), shape = 21, fill = "#56B4E9", colour = "black", alpha = 0.8) +
-  geom_text(aes(label = n), size = 2.8, nudge_x = 0.28, hjust = 0) +
-  scale_y_reverse(breaks = site_position,
-                  labels = sprintf("%s (%d)", site_label(names(site_position)),
-                                   site_rkm[names(site_position)]),
-                  expand = expansion(add = 0.6)) +
-  scale_x_continuous(breaks = sort(unique(site_counts$year)),
-                     expand = expansion(add = c(0.5, 0.6))) +
-  scale_size_area(max_size = 12, name = "Fish collected", breaks = c(1, 10, 50, 150)) +
-  labs(x = "Year of collection", y = "Site (river km), upstream to downstream") +
-  theme_figure + theme(panel.grid.major.y = element_line(colour = "grey92"))
-ggsave(file.path(output_dir, "Figure1.png"), figure1, width = 7, height = 6, dpi = 300)
-msg(sprintf("  Figure 1: %d sites, %d fish", length(sites_present), sum(site_counts$n)))
+hudson <- rivers %>% filter(name == "Hudson", y > -72, y < 84)
+mohawk <- rivers %>% filter(name == "Mohawk", x > -24)
+
+# New York State inset, its own small plot
+state <- basemap %>% filter(layer == "state")
+inset_lines <- basemap %>% filter(layer %in% c("river", "canal"), lat > 40.9, lon > -79.8)
+inset <- ggplot() +
+  geom_polygon(data = state, aes(lon, lat, group = piece), fill = "grey93", colour = "grey35", linewidth = 0.3) +
+  geom_path(data = inset_lines %>% filter(name == "Hudson"), aes(lon, lat, group = piece),
+            colour = "#4A90C2", linewidth = 0.5) +
+  geom_path(data = inset_lines %>% filter(name != "Hudson"), aes(lon, lat, group = piece),
+            colour = "#D55E00", linewidth = 0.5) +
+  annotate("rect", xmin = -74.25, xmax = -73.35, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
+  annotate("text", x = -77.1, y = 42.8, label = "Erie Canal", size = 2.4, colour = "#B34F00") +
+  annotate("text", x = -76.3, y = 42.3, label = "New York", size = 2.7, colour = "grey30") +
+  coord_quickmap(xlim = c(-79.9, -71.8), ylim = c(40.45, 45.1), expand = FALSE) +
+  theme_void() +
+  theme(panel.border = element_rect(fill = NA, colour = "grey40", linewidth = 0.4),
+        panel.background = element_rect(fill = "white", colour = NA))
+
+figure1 <- ggplot() +
+  # bubble panel
+  geom_segment(data = row_table, aes(x = -87, xend = total_x + 4, y = row_y, yend = row_y), colour = "grey90") +
+  annotate("segment", x = -118, xend = total_x + 4, y = dam_y, yend = dam_y, linetype = "dashed", colour = "grey35") +
+  annotate("text", x = -118, y = dam_y + 1.6, label = "Federal Dam", hjust = 0, size = 2.6, colour = "grey25") +
+  geom_point(data = bubbles, aes(x, row_y, size = n), shape = 21, fill = "#56B4E9", colour = "black") +
+  geom_text(data = bubbles %>% filter(n >= 20), aes(x, row_y, label = n), size = 2.6) +
+  geom_text(data = bubbles %>% filter(n < 20), aes(x + 1.2 + 0.36 * sqrt(n), row_y + 1.6, label = n), hjust = 0, size = 2.6) +
+  geom_text(data = totals, aes(total_x, row_y, label = n), size = 3, fontface = "bold") +
+  geom_text(data = row_table, aes(-90, row_y, label = label), hjust = 1, size = 3.2) +
+  annotate("point", x = -110.5, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
+  annotate("text", x = c(year_x, total_x), y = 75, label = c(names(year_x), "All"), size = 3.1, fontface = "bold") +
+  # river, leaders and sites
+  geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
+  geom_path(data = mohawk, aes(x, y, group = piece), colour = "#D55E00", linewidth = 1.1, lineend = "round") +
+  geom_segment(data = leaders, aes(x = total_x + 4, xend = x, y = row_y, yend = y), colour = "grey45", linewidth = 0.3) +
+  annotate("segment", x = dam_on_map$x - 3.2, xend = dam_on_map$x + 3.2, y = dam_on_map$y, yend = dam_on_map$y, linewidth = 1.1) +
+  annotate("text", x = dam_on_map$x + 4.5, y = dam_on_map$y + 0.6, label = "Federal Dam", hjust = 0, size = 2.6) +
+  geom_point(data = map_sites %>% filter(map_type == "tributary"), aes(x, y), shape = 24, size = 2.2, fill = "white") +
+  geom_point(data = mainstem, aes(x, y), shape = 21, size = 2.4, fill = "black") +
+  geom_text(data = map_sites %>% filter(map_type == "tributary"), aes(x + 3.2, y - 0.6, label = label),
+            hjust = 0, size = 2.6, fontface = "italic") +
+  annotate("text", x = -12.5, y = 81, label = "Erie Canal", size = 2.6, colour = "#B34F00") +
+  annotate("text", x = 3, y = 5, label = "Hudson River", size = 3, colour = "#2F6F9F", angle = 72, fontface = "italic") +
+  # scale bar and north arrow
+  annotate("segment", x = 6, xend = 26, y = -68, yend = -68, linewidth = 1) +
+  annotate("text", x = 16, y = -65, label = "20 km", size = 2.8) +
+  annotate("segment", x = 24, xend = 24, y = -58, yend = -48, arrow = grid::arrow(length = grid::unit(2, "mm")), linewidth = 0.6) +
+  annotate("text", x = 24, y = -45.5, label = "N", size = 3.2, fontface = "bold") +
+  annotation_custom(ggplotGrob(inset), xmin = -118, xmax = -62, ymin = -72, ymax = -33) +
+  scale_size_area(max_size = 12, guide = "none") +
+  coord_fixed(xlim = c(-120, 31), ylim = c(-73, 85), expand = FALSE) +
+  theme_void() + theme(plot.background = element_rect(fill = "white", colour = NA),
+                       panel.border = element_rect(fill = NA, colour = "black", linewidth = 0.5),
+                       plot.margin = margin(4, 4, 4, 4))
+ggsave(file.path(output_dir, "Figure1.png"), figure1, width = 7, height = 7.3, dpi = 300)
+msg(sprintf("  Figure 1: %d rows, %d fish", nrow(row_table), sum(site_counts$n)))
 
 
 # =============================================================================
-# Figure 2. Pairwise Fst among cohorts (A) and PCA of all fish (B)
+# Figure 3. Pairwise Fst among cohorts (A) and PCA of all fish (B)
 # =============================================================================
 fst_pairs <- read_csv(fst_file, col_types = cols(group1 = "c", group2 = "c"),
                       show_col_types = FALSE)
@@ -153,7 +208,7 @@ fst_pairs <- fst_pairs %>%
          significant = if ("p_perm" %in% names(.)) p_perm < alpha_corrected else FALSE,
          label = paste0(sprintf("%.4f", Fst), ifelse(significant, "*", "")))
 if (!"p_perm" %in% names(fst_pairs))
-  msg("  !! no permutation p-values in ", fst_file, "; Figure 2A has no significance marks")
+  msg("  !! no permutation p-values in ", fst_file, "; Figure 3A has no significance marks")
 
 fst_limit <- max(abs(fst_pairs$Fst))
 panel_fst <- ggplot(fst_pairs, aes(group1, group2, fill = Fst)) +
@@ -177,14 +232,14 @@ panel_pca <- ggplot(pca_scores, aes(Axis1, Axis2, colour = group)) +
        y = sprintf("PC2 (%.1f%%)", pca_variance[2]), tag = "B") +
   theme_figure + theme(legend.position = "bottom")
 
-figure2 <- gridExtra::arrangeGrob(panel_fst, panel_pca, ncol = 2, widths = c(1, 1.1))
-ggsave(file.path(output_dir, "Figure2.png"), figure2, width = 11, height = 5, dpi = 300)
-msg(sprintf("  Figure 2: %d cohort pairs (* = permutation p < %.4f), %d fish in the PCA",
+figure3 <- gridExtra::arrangeGrob(panel_fst, panel_pca, ncol = 2, widths = c(1, 1.1))
+ggsave(file.path(output_dir, "Figure3.png"), figure3, width = 11, height = 5, dpi = 300)
+msg(sprintf("  Figure 3: %d cohort pairs (* = permutation p < %.4f), %d fish in the PCA",
             n_pairs, alpha_corrected, nrow(pca_scores)))
 
 
 # =============================================================================
-# Figures 3 and 4. Copied from 09 and 10
+# Figures 4 and 5. Copied from 09 and 10
 # =============================================================================
 copy_figure <- function(from, to, step) {
   if (!file.exists(from)) {
@@ -196,12 +251,12 @@ copy_figure <- function(from, to, step) {
   msg("  ", basename(to), ": copied from ", sub(project_path(""), "", from, fixed = TRUE))
   TRUE
 }
-invisible(copy_figure(figure3_file, file.path(output_dir, "Figure3.png"), "09_colony_summary.R"))
-invisible(copy_figure(figure4_file, file.path(output_dir, "Figure4.png"), "10_sampling_sensitivity.R"))
+invisible(copy_figure(locus_sweep_file, file.path(output_dir, "Figure4.png"), "09_colony_summary.R"))
+invisible(copy_figure(sample_size_file, file.path(output_dir, "Figure5.png"), "10_sampling_sensitivity.R"))
 
 
 # =============================================================================
-# Figure 5. Length by date of capture and age class
+# Figure 2. Length by date of capture and age class
 # =============================================================================
 # Plotted against day of the year so the four years share one axis. Open
 # symbols are the age-ambiguous fish removed from the strict cohorts.
@@ -212,9 +267,9 @@ length_data <- collected %>%
          age = factor(age),
          ambiguous = ifelse(age_ambiguous %in% TRUE, "Age ambiguous", "Age clear"))
 n_dropped <- nrow(collected) - nrow(length_data)
-if (n_dropped) msg("  Figure 5: ", n_dropped, " fish lack length, age or date and are not plotted")
+if (n_dropped) msg("  Figure 2: ", n_dropped, " fish lack length, age or date and are not plotted")
 
-figure5 <- ggplot(length_data, aes(day, length_mm, colour = age, shape = ambiguous)) +
+figure2 <- ggplot(length_data, aes(day, length_mm, colour = age, shape = ambiguous)) +
   geom_point(size = 1.8, alpha = 0.8, stroke = 0.7) +
   facet_wrap(~ collection_year, nrow = 1) +
   scale_colour_manual(values = age_colours, name = "Otolith age") +
@@ -222,8 +277,8 @@ figure5 <- ggplot(length_data, aes(day, length_mm, colour = age, shape = ambiguo
   scale_x_date(date_breaks = "2 months", date_labels = "%b") +
   labs(x = "Date of capture", y = "Total length (mm)") +
   theme_figure + theme(legend.position = "bottom")
-ggsave(file.path(output_dir, "Figure5.png"), figure5, width = 10, height = 4, dpi = 300)
-msg(sprintf("  Figure 5: %d fish, %d-%d mm, %d age-ambiguous",
+ggsave(file.path(output_dir, "Figure2.png"), figure2, width = 10, height = 4, dpi = 300)
+msg(sprintf("  Figure 2: %d fish, %d-%d mm, %d age-ambiguous",
             nrow(length_data), min(length_data$length_mm), max(length_data$length_mm),
             sum(length_data$ambiguous == "Age ambiguous")))
 
@@ -234,15 +289,15 @@ msg(sprintf("  Figure 5: %d fish, %d-%d mm, %d age-ambiguous",
 figure_list <- tibble(
   figure = paste("Figure", 1:5),
   file   = paste0("Figure", 1:5, ".png"),
-  source = c("11_figures.R (02 metadata)", "11_figures.R (03 popgen)",
-             "09_colony_summary.R", "10_sampling_sensitivity.R",
-             "11_figures.R (02 metadata)"),
-  caption = c(
-    "Round goby collection sites on the Hudson River and lower Mohawk River, 2021-2024, in river order with river kilometre, and the number of fish collected at each site in each year. The dashed line marks the Federal Dam at Troy.",
-    "(A) Pairwise FST between birth cohorts; * marks pairs significant by permutation after Bonferroni correction. (B) Principal components analysis of all analysed fish, coloured by birth cohort, with 95% ellipses.",
+  source = c("11_figures.R (02 metadata)", "11_figures.R (02 metadata)",
+             "11_figures.R (03 popgen)", "09_colony_summary.R",
+             "10_sampling_sensitivity.R"),
+  caption = c(   ### CHANGED: order and wording match the manuscript
+    "Study area and number of round goby collected at each site in each year, 2021-2024 (371 fish). Circles are sites on the Hudson River and Erie Canal, listed from upstream to downstream; triangles are the four tributaries pooled in the bottom row. Poughkeepsie includes fish from Lloyd and Twaalfkill. The dashed line and the bar on the river mark the Federal Dam at Troy. Inset: New York State, with the Erie Canal route in orange and the mapped area outlined.",
+    "Total length against date of capture for every fish collected, by year, colored by otolith age. Open symbols are fish whose length overlapped the other age class within 30 days (removed from the strict cohorts).",
+    "(A) Pairwise FST between birth cohorts; * marks pairs significant by permutation after Bonferroni correction. (B) Principal components analysis of all analyzed fish, colored by birth cohort, with 95% ellipses.",
     "Sibship results against the number of loci: (A) sibship Nb, (B) number of parents (Chao1), (C) full-sibling pairs and (D) half-sibling pairs. Points are replicate runs; lines join the means.",
-    "LD and sibship estimates of Nb against the number of fish sampled from the 2023 cohort. Lines join medians across five random draws; open triangles are draws with no finite sibship estimate.",
-    "Total length against date of capture for every fish collected, by year, coloured by otolith age. Open symbols are fish whose length overlapped the other age class within 30 days (removed from the strict cohorts)."),
+    "Linkage disequilibrium and sibship estimates of Nb against the number of fish sampled from the 2023 cohort. Lines join medians across five random draws; open triangles are draws with no finite sibship estimate."),
   present = file.exists(file.path(output_dir, paste0("Figure", 1:5, ".png")))
 )
 write_csv(figure_list, file.path(output_dir, "figure_list.csv"))

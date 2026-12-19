@@ -1,0 +1,13 @@
+site,map_type,label,lat,lon,source
+Lock_C1,mainstem,Lock C1,42.8235,-73.6644,Library of Congress HAER NY-348 (lock chamber)
+Erie_Canal,mainstem,Erie Canal,42.7721,-73.6820,GobyMasterMetadata_NS.xlsx Sheet4 (mouth of the Mohawk River)
+Troy,mainstem,Troy,42.7415,-73.6885,GobyMasterMetadata_NS.xlsx Sheet4
+Poesten_Kill,tributary,Poesten Kill,42.7206,-73.6982,USGS GNIS (creek mouth); not in the workbook
+Albany,mainstem,Albany,42.6525,-73.7489,GobyMasterMetadata_NS.xlsx Sheet4
+Mill_Creek,tributary,Mill Creek,42.6425,-73.7428,Creek mouth at Rensselaer (Wikipedia); workbook has 42.6312 -73.7465
+Hannacroix,tributary,Hannacroix Creek,42.4629,-73.7851,USGS GNIS (creek mouth); workbook has 42.4783 -73.7881
+Coxsackie,mainstem,Coxsackie,42.3521,-73.8054,GobyMasterMetadata_NS.xlsx Sheet4; latitude typo 12.3521 corrected to 42.3521
+Catskill,mainstem,Catskill,42.2172,-73.8641,GobyMasterMetadata_NS.xlsx Sheet4
+Black_Creek,tributary,Black Creek,41.8256,-73.9571,USGS GNIS (creek mouth); workbook has 41.8024 -73.9632
+Poughkeepsie,mainstem,Poughkeepsie,41.7081,-73.9455,GobyMasterMetadata_NS.xlsx Sheet4; one point for Poughkeepsie Lloyd and Twaalfkill
+Roseton,mainstem,Roseton,41.5658,-73.9850,GobyMasterMetadata_NS.xlsx Sheet4

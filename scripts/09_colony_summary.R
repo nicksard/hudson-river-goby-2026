@@ -3,7 +3,7 @@
 #
 # Hudson River round goby (Neogobius melanostomus) -- RADseq
 # Parse COLONY outputs from the 06 run design: sibship Nb, sibling dyads,
-# parent-count Np estimators, Figure 3 (locus sweep), and two supplementary
+# parent-count Np estimators, Figure 4 (locus sweep), and two supplementary
 # figures (settings sweep; spatial pedigree of the primary run)
 #
 # Author:   Nick Sard
@@ -42,10 +42,10 @@
 #           results/09_colony/locus_sweep_summary.csv
 #           results/09_colony/settings_sweep.csv
 #           results/09_colony/primary_sibling_pairs.csv
-#           results/09_colony/Figure3_locus_sweep.png
+#           results/09_colony/Figure4_locus_sweep.png   ### CHANGED: was Figure 3
 #           results/09_colony/FigureS_settings_sweep.png
 #           results/09_colony/FigureS_spatial_pedigree.png
-#             (was Figure4_spatial_pedigree.png; the manuscript's Figure 4
+#             (was Figure4_spatial_pedigree.png; the manuscript's Figure 5
 #             is now the sample-size figure from 10, so this one is renamed
 #             to keep numbers from colliding. Not cited in the text.)
 #
@@ -136,7 +136,7 @@ msg("\n  full-sib pairs in runs with >= 5,000 loci: ",
 
 
 # -----------------------------------------------------------------------------
-# Locus sweep (Figure 3) and settings sweep (supplement)
+# Locus sweep (Figure 4) and settings sweep (supplement)
 # -----------------------------------------------------------------------------
 locus_runs <- run_metrics %>% filter(part == "locus_sweep" | is_primary)
 locus_summary <- locus_runs %>%
@@ -174,7 +174,7 @@ figure3 <- gridExtra::arrangeGrob(
   panel("n_fs", "Full-sib dyads", "C"),
   panel("n_hs", "Half-sib dyads", "D"),
   ncol = 2)
-ggsave(file.path(output_dir, "Figure3_locus_sweep.png"), figure3, width = 11, height = 9, dpi = 300)
+ggsave(file.path(output_dir, "Figure4_locus_sweep.png"), figure3, width = 11, height = 9, dpi = 300)   ### CHANGED: renumbered
 
 if (nrow(settings_runs)) {
   figure_settings <- ggplot(settings_runs,
