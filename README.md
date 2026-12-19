@@ -17,6 +17,8 @@ Everything runs in R (v4.4.3). Open `hudson-river-goby-2026.Rproj` in RStudio an
    run_all_args <- c("--force", "01"); source("scripts/run_all.R")
    ```
 
+Without the raw files, you can start from the filtered data in `data/derived/`: copy `populations.filtered.final.vcf.gz` to `results/01_filtering/` and `sample_metadata.csv` to `results/02_metadata/`, then run `source("scripts/03_popgen.R")` and the numbered scripts after it.
+
 To try the filtering without the full data, `data/test_subset.vcf.gz` holds 2,000 sites.
 
 ## Scripts
@@ -49,6 +51,7 @@ COLONY v2.0.6.8 runs on a SLURM cluster, not from R. Upload the `.dat` files and
 
 - `scripts/`: the analysis, with shared functions in `scripts/lib/`. `scripts/archive/` holds earlier versions that the analysis no longer uses.
 - `cluster/`: SLURM scripts for COLONY.
+- `data/derived/`: the filtered genotypes and fish metadata, described in its own README.
 - `data/map/`: base map (Natural Earth, public domain) and site coordinates for Figure 1.
 - `tools/`: helper scripts that are not part of the analysis.
 - `results/`: created by the scripts; not in the repository.
