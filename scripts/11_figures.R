@@ -171,19 +171,19 @@ state <- basemap %>% filter(layer == "state")
 inset_lines <- basemap %>% filter(layer %in% c("river", "canal"), lat > 40.5, lon > -79.8)
 inset <- ggplot() +   ### CHANGED: neighboring states, Canada and the lakes
   geom_polygon(data = basemap %>% filter(layer == "us_state"), aes(lon, lat, group = piece),
-               fill = "grey95", colour = "grey80", linewidth = 0.2) +
+               fill = "grey86", colour = "grey97", linewidth = 0.25) +
   geom_polygon(data = basemap %>% filter(layer == "canada"), aes(lon, lat, group = piece),
-               fill = "grey87", colour = "grey70", linewidth = 0.2) +
-  geom_polygon(data = state, aes(lon, lat, group = piece), fill = "grey68", colour = "grey25", linewidth = 0.35) +
-  geom_path(data = inset_lines %>% filter(name == "Hudson"), aes(lon, lat, group = piece),
-            colour = "#1F5F99", linewidth = 0.6) +
+               fill = "grey74", colour = "grey60", linewidth = 0.2) +
+  geom_polygon(data = state, aes(lon, lat, group = piece), fill = "white", colour = "grey20", linewidth = 0.4) +   ### CHANGED: white, like the main panel
   geom_path(data = inset_lines %>% filter(name != "Hudson"), aes(lon, lat, group = piece),
             colour = "#D55E00", linewidth = 0.6) +
-  annotate("rect", xmin = -74.25, xmax = -73.35, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
+  geom_path(data = inset_lines %>% filter(name == "Hudson"), aes(lon, lat, group = piece),
+            colour = "#1F5F99", linewidth = 0.6) +
+  annotate("rect", xmin = -74.35, xmax = -73.6, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
   annotate("text", x = -76.35, y = 42.62, label = "New York", size = 3.5, fontface = "bold") +
   annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 3, colour = "grey25", fontface = "bold") +
   annotate("text", x = -77.75, y = 43.68, label = "Lake Ontario", size = 2.85, colour = "#1F5F99", fontface = "italic") +
-  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 3, colour = "grey35", fontface = "bold") +
+  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 3, colour = "grey25", fontface = "bold") +
   coord_quickmap(xlim = c(-79.95, -71.75), ylim = c(40.4, 45.4), expand = FALSE) +
   theme_void() +
   theme(panel.border = element_rect(fill = NA, colour = "grey30", linewidth = 0.4),
@@ -205,8 +205,9 @@ figure1 <- ggplot() +
   annotate("point", x = -108.3, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
   annotate("text", x = c(year_x, total_x), y = 75, label = c(names(year_x), "All"), size = 3.7, fontface = "bold") +
   # river, leaders and sites
-  geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
+  # canal first, so the river is drawn over its end
   geom_path(data = mohawk, aes(x, y, group = piece), colour = "#D55E00", linewidth = 1.1, lineend = "round") +
+  geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
   geom_segment(data = leaders, aes(x = total_x + 4, xend = x, y = row_y, yend = y), colour = "grey45", linewidth = 0.3) +
   annotate("segment", x = dam_on_map$x - 5, xend = dam_on_map$x + 5, y = dam_on_map$y, yend = dam_on_map$y,
            linewidth = 2, colour = dam_colour) +
@@ -217,7 +218,7 @@ figure1 <- ggplot() +
   geom_text(data = creeks, aes(label_x, y - 0.6, label = label),
             hjust = 0, size = 2.9, fontface = "italic") +
   annotate("text", x = -11.5, y = 81, label = "Erie Canal", size = 4, colour = "#B34F00", fontface = "bold") +
-  annotate("text", x = -10, y = -17, label = "Hudson River", size = 4.4, colour = "#1F5F99", angle = 87, fontface = "bold.italic") +
+  annotate("text", x = -11.2, y = -14, label = "Hudson River", size = 4.4, colour = "#1F5F99", angle = 86, fontface = "bold.italic") +
   # scale bar and north arrow
   annotate("segment", x = 6, xend = 26, y = -68, yend = -68, linewidth = 1) +
   annotate("text", x = 16, y = -65, label = "20 km", size = 3.1) +
