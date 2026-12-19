@@ -179,10 +179,10 @@ inset <- ggplot() +   ### CHANGED: neighboring states, Canada and the lakes
   geom_path(data = inset_lines %>% filter(name != "Hudson"), aes(lon, lat, group = piece),
             colour = "#D55E00", linewidth = 0.6) +
   annotate("rect", xmin = -74.25, xmax = -73.35, ymin = 41.5, ymax = 42.9, fill = NA, colour = "black", linewidth = 0.5) +
-  annotate("text", x = -76.35, y = 42.4, label = "New York", size = 3.2, fontface = "bold") +
-  annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 2.7, colour = "grey25") +
-  annotate("text", x = -77.75, y = 43.62, label = "Lake Ontario", size = 2.1, colour = "#1F5F99", fontface = "italic") +
-  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 2.7, colour = "grey45") +
+  annotate("text", x = -76.35, y = 42.62, label = "New York", size = 3.2, fontface = "bold") +
+  annotate("text", x = -78.0, y = 44.75, label = "CANADA", size = 2.8, colour = "grey25", fontface = "bold") +
+  annotate("text", x = -77.75, y = 43.68, label = "Lake Ontario", size = 2.1, colour = "#1F5F99", fontface = "italic") +
+  annotate("text", x = -77.4, y = 41.25, label = "USA", size = 2.8, colour = "grey35", fontface = "bold") +
   coord_quickmap(xlim = c(-79.95, -71.75), ylim = c(40.4, 45.4), expand = FALSE) +
   theme_void() +
   theme(panel.border = element_rect(fill = NA, colour = "grey30", linewidth = 0.4),
@@ -198,7 +198,7 @@ figure1 <- ggplot() +
   geom_text(data = bubbles %>% filter(n < 20), aes(x + 1.2 + 0.36 * sqrt(n), row_y + 1.6, label = n), hjust = 0, size = 2.6) +
   geom_text(data = totals, aes(total_x, row_y, label = n), size = 3, fontface = "bold") +
   geom_text(data = row_table, aes(-90, row_y, label = label), hjust = 1, size = 3.2) +
-  annotate("point", x = -110.5, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
+  annotate("point", x = -107, y = row_table$row_y[row_table$site == "Tributaries"], shape = 24, size = 2.2, fill = "white") +
   annotate("text", x = c(year_x, total_x), y = 75, label = c(names(year_x), "All"), size = 3.1, fontface = "bold") +
   # river, leaders and sites
   geom_path(data = hudson, aes(x, y, group = piece), colour = "#4A90C2", linewidth = 1.6, lineend = "round") +
@@ -212,8 +212,8 @@ figure1 <- ggplot() +
   geom_point(data = mainstem, aes(x, y), shape = 21, size = 2.4, fill = "black") +
   geom_text(data = creeks, aes(label_x, y - 0.6, label = label),
             hjust = 0, size = 2.6, fontface = "italic") +
-  annotate("text", x = -12.5, y = 81, label = "Erie Canal", size = 2.6, colour = "#B34F00") +
-  annotate("text", x = 3, y = 5, label = "Hudson River", size = 3, colour = "#2F6F9F", angle = 72, fontface = "italic") +
+  annotate("text", x = -11.5, y = 81, label = "Erie Canal", size = 4, colour = "#B34F00", fontface = "bold") +
+  annotate("text", x = -11.5, y = -56.5, label = "Hudson River", size = 4.2, colour = "#1F5F99", angle = 80, fontface = "bold.italic") +
   # scale bar and north arrow
   annotate("segment", x = 6, xend = 26, y = -68, yend = -68, linewidth = 1) +
   annotate("text", x = 16, y = -65, label = "20 km", size = 2.8) +
